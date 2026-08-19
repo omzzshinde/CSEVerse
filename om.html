@@ -1,0 +1,2352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CSEVerse - CSE Student Portal</title>
+
+<style>
+
+:root{
+  --primary:#6c63ff;
+  --secondary:#00c6ff;
+  --pink:#ff4ecd;
+  --green:#00d4a8;
+  --bg:#f5f7ff;
+  --card:#ffffff;
+  --text:#18213f;
+  --muted:#6b7280;
+  --shadow:0 15px 40px rgba(36,41,94,.12);
+}
+
+body.dark{
+  --bg:#0c1020;
+  --card:#191f37;
+  --text:#f4f7ff;
+  --muted:#aab1c5;
+  --shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:.3s;
+}
+
+
+/* ================= NAVBAR ================= */
+
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 6%;
+  background:rgba(20,25,55,.95);
+  backdrop-filter:blur(15px);
+  color:white;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:800;
+}
+
+.logo span{
+  color:#00c6ff;
+}
+
+.nav-links{
+  display:flex;
+  gap:20px;
+  list-style:none;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+}
+
+.nav-links a:hover{
+  color:#00c6ff;
+}
+
+.theme-btn{
+  border:none;
+  background:rgba(255,255,255,.15);
+  color:white;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:18px;
+}
+
+
+/* ================= HERO ================= */
+
+.hero{
+  width:88%;
+  margin:45px auto;
+  min-height:400px;
+  border-radius:30px;
+  padding:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:white;
+  background:
+    linear-gradient(
+      135deg,
+      #6259ed,
+      #00a8df,
+      #ff4ecd
+    );
+  box-shadow:0 25px 70px rgba(75,70,180,.35);
+}
+
+.hero-content{
+  max-width:650px;
+}
+
+.hero-badge{
+  display:inline-block;
+  background:rgba(255,255,255,.18);
+  padding:8px 15px;
+  border-radius:30px;
+  margin-bottom:18px;
+}
+
+.hero h1{
+  font-size:50px;
+  margin-bottom:18px;
+}
+
+.hero h1 span{
+  color:#fff59d;
+}
+
+.hero p{
+  font-size:17px;
+  line-height:1.7;
+}
+
+.hero-buttons{
+  margin-top:25px;
+  display:flex;
+  gap:12px;
+}
+
+.btn{
+  display:inline-block;
+  padding:13px 22px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:600;
+}
+
+.btn-primary{
+  background:white;
+  color:#5148d8;
+}
+
+.btn-outline{
+  color:white;
+  border:1px solid rgba(255,255,255,.5);
+}
+
+.hero-icon{
+  font-size:140px;
+}
+
+
+/* ================= GENERAL ================= */
+
+.container{
+  width:88%;
+  max-width:1400px;
+  margin:auto;
+}
+
+.section-header{
+  margin:55px 0 25px;
+}
+
+.section-header small{
+  color:var(--primary);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+
+.section-header h2{
+  font-size:32px;
+  margin-top:5px;
+}
+
+
+/* ================= DASHBOARD ================= */
+
+.dashboard{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.dash-card{
+  padding:25px;
+  background:var(--card);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  transition:.3s;
+}
+
+.dash-card:hover{
+  transform:translateY(-7px);
+}
+
+.dash-icon{
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  font-size:25px;
+  margin-bottom:18px;
+}
+
+.purple{
+  background:#e9e7ff;
+}
+
+.blue{
+  background:#ddf6ff;
+}
+
+.pink{
+  background:#ffe0f5;
+}
+
+.green{
+  background:#dcfff5;
+}
+
+.dash-card p{
+  color:var(--muted);
+  margin-top:7px;
+}
+
+
+/* ================= SEMESTER ================= */
+
+.semester-slider-wrapper{
+  position:relative;
+}
+
+.semester-slider{
+  display:flex;
+  gap:30px;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  padding:10px 5px 30px;
+}
+
+.semester-slider::-webkit-scrollbar{
+  display:none;
+}
+
+.semester{
+  flex:0 0 100%;
+  min-width:100%;
+  scroll-snap-align:start;
+}
+
+.semester-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.badge{
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--secondary)
+    );
+  color:white;
+  padding:8px 16px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+
+/* ================= SUBJECTS ================= */
+
+.subjects{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.subject{
+  background:var(--card);
+  border-radius:22px;
+  padding:25px;
+  box-shadow:var(--shadow);
+  transition:.3s;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+}
+
+.subject:hover{
+  transform:translateY(-8px);
+}
+
+.subject::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:5px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--primary),
+      var(--secondary),
+      var(--pink)
+    );
+}
+
+.subject-icon{
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  background:rgba(108,99,255,.1);
+  border-radius:16px;
+  font-size:27px;
+  margin-bottom:18px;
+}
+
+.subject h3{
+  margin-bottom:10px;
+}
+
+.subject p{
+  color:var(--muted);
+  line-height:1.6;
+  font-size:14px;
+}
+
+.click-text{
+  display:block;
+  margin-top:15px;
+  color:var(--primary);
+  font-size:13px;
+  font-weight:bold;
+}
+
+
+/* ================= SLIDER BUTTONS ================= */
+
+.semester-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:48px;
+  height:48px;
+  border:none;
+  border-radius:50%;
+  background:var(--primary);
+  color:white;
+  font-size:22px;
+  cursor:pointer;
+  z-index:20;
+}
+
+.semester-btn:hover{
+  background:var(--secondary);
+}
+
+.semester-left{
+  left:-25px;
+}
+
+.semester-right{
+  right:-25px;
+}
+
+.semester-dots{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#bbb;
+  cursor:pointer;
+}
+
+.dot.active{
+  width:28px;
+  border-radius:20px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--primary),
+      var(--secondary)
+    );
+}
+
+
+/* ================= TABLE ================= */
+
+.table-wrapper{
+  overflow-x:auto;
+  border-radius:22px;
+  box-shadow:var(--shadow);
+}
+
+table{
+  width:100%;
+  min-width:900px;
+  border-collapse:collapse;
+  background:var(--card);
+}
+
+th{
+  background:
+    linear-gradient(
+      135deg,
+      #6259ed,
+      #00a8df
+    );
+  color:white;
+  padding:18px;
+}
+
+td{
+  padding:16px;
+  text-align:center;
+  border-bottom:1px solid rgba(120,120,120,.12);
+}
+
+
+/* ================= ASSIGNMENTS ================= */
+
+.assignments{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.assignment{
+  background:var(--card);
+  padding:22px;
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.assignment p{
+  color:var(--muted);
+  margin-top:7px;
+}
+
+.deadline{
+  background:#ffe5e5;
+  color:#ef4444;
+  padding:7px 12px;
+  border-radius:20px;
+  height:fit-content;
+  white-space:nowrap;
+}
+
+
+/* ================= ANNOUNCEMENTS ================= */
+
+.announcement{
+  background:var(--card);
+  padding:22px;
+  border-radius:18px;
+  margin-bottom:15px;
+  box-shadow:var(--shadow);
+}
+
+.announcement h3{
+  color:var(--primary);
+  margin-bottom:8px;
+}
+
+.announcement p{
+  color:var(--muted);
+}
+
+
+/* ================= SYLLABUS READER ================= */
+
+#reader{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:5000;
+  background:rgba(5,8,20,.96);
+  backdrop-filter:blur(10px);
+  overflow-y:auto;
+  padding:25px;
+}
+
+.reader-box{
+  width:100%;
+  max-width:1100px;
+  min-height:90vh;
+  margin:auto;
+  background:var(--card);
+  color:var(--text);
+  border-radius:28px;
+  padding:35px;
+  box-shadow:0 30px 90px rgba(0,0,0,.5);
+}
+
+.reader-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  border-bottom:1px solid rgba(120,120,120,.2);
+  padding-bottom:20px;
+}
+
+.reader-top h1{
+  font-size:32px;
+}
+
+.reader-meta{
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.close-btn{
+  border:none;
+  background:#ef4444;
+  color:white;
+  padding:12px 18px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.syllabus-page{
+  min-height:540px;
+  padding:35px 10px;
+  line-height:1.8;
+}
+
+.syllabus-page h2{
+  font-size:30px;
+  color:var(--primary);
+  margin-bottom:15px;
+}
+
+.syllabus-page h3{
+  margin-top:25px;
+  margin-bottom:10px;
+}
+
+.syllabus-page p{
+  color:var(--text);
+  margin-bottom:15px;
+}
+
+.syllabus-page ul{
+  padding-left:25px;
+}
+
+.syllabus-page li{
+  margin-bottom:8px;
+}
+
+.page-topic{
+  display:inline-block;
+  padding:7px 14px;
+  border-radius:20px;
+  background:rgba(108,99,255,.1);
+  color:var(--primary);
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.reader-nav{
+  border-top:1px solid rgba(120,120,120,.2);
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.reader-nav button{
+  border:none;
+  padding:13px 22px;
+  border-radius:12px;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--secondary)
+    );
+}
+
+.reader-nav button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.page-number{
+  color:var(--muted);
+  font-weight:bold;
+}
+
+
+/* ================= FOOTER ================= */
+
+footer{
+  margin-top:80px;
+  padding:45px 6%;
+  background:#10152c;
+  color:white;
+  text-align:center;
+}
+
+footer span{
+  color:#00c6ff;
+}
+
+
+/* ================= MOBILE ================= */
+
+@media(max-width:1000px){
+
+  .dashboard{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .subjects{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:650px){
+
+  .navbar{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .hero{
+    width:94%;
+    padding:35px 25px;
+    text-align:center;
+    flex-direction:column;
+  }
+
+  .hero h1{
+    font-size:34px;
+  }
+
+  .hero-icon{
+    font-size:80px;
+  }
+
+  .container{
+    width:94%;
+  }
+
+  .dashboard,
+  .subjects,
+  .assignments{
+    grid-template-columns:1fr;
+  }
+
+  .semester-left{
+    left:-5px;
+  }
+
+  .semester-right{
+    right:-5px;
+  }
+
+  .semester-title{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+
+  .reader-box{
+    padding:22px;
+  }
+
+  .reader-top{
+    align-items:flex-start;
+  }
+
+  .reader-top h1{
+    font-size:24px;
+  }
+
+  .reader-nav{
+    flex-wrap:wrap;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- ================= NAVBAR ================= -->
+
+<nav class="navbar">
+
+  <div class="logo">
+    CSE<span>Verse</span>
+  </div>
+
+  <ul class="nav-links">
+
+    <li><a href="#home">Home</a></li>
+    <li><a href="#semesters">Semesters</a></li>
+    <li><a href="#timetable">Timetable</a></li>
+
+  </ul>
+
+  <button
+    class="theme-btn"
+    onclick="toggleTheme()">
+    🌙
+  </button>
+
+</nav>
+
+
+<!-- ================= HERO ================= -->
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <div class="hero-badge">
+      🚀 CSE STUDENT PORTAL
+    </div>
+
+    <h1>
+      Learn. Build.
+      <span>Innovate.</span>
+    </h1>
+
+    <p>
+      Your all-in-one Computer Science &
+      Engineering academic space for
+      subjects, syllabus, timetable,
+      assignments and study material.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a
+        href="#semesters"
+        class="btn btn-primary">
+        Explore Semesters →
+      </a>
+
+      <a
+        href="#timetable"
+        class="btn btn-outline">
+        View Timetable
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="hero-icon">
+    💻
+  </div>
+
+</section>
+
+
+<main class="container">
+
+
+<!-- ================= DASHBOARD ================= -->
+
+<div class="section-header">
+
+  <small>
+    Student Dashboard
+  </small>
+
+  <h2>
+    Everything you need 🎯
+  </h2>
+
+</div>
+
+
+<div class="dashboard">
+
+  <div class="dash-card">
+    <div class="dash-icon purple">📚</div>
+    <h3>Semester 1</h3>
+    <p>7 subjects</p>
+  </div>
+
+  <div class="dash-card">
+    <div class="dash-icon blue">📖</div>
+    <h3>Semester 2</h3>
+    <p>7 subjects</p>
+  </div>
+
+  <div class="dash-card">
+    <div class="dash-icon pink">💻</div>
+    <h3>Semester 3</h3>
+    <p>7 subjects</p>
+  </div>
+
+  <div class="dash-card">
+    <div class="dash-icon green">🧠</div>
+    <h3>30-Page Syllabus</h3>
+    <p>Click any subject</p>
+  </div>
+
+</div>
+
+
+<!-- ================= SEMESTERS ================= -->
+
+<section id="semesters">
+
+<div class="section-header">
+
+  <small>
+    CSE Academic Program
+  </small>
+
+  <h2>
+    Explore Your Semesters 🎓
+  </h2>
+
+  <p style="color:var(--muted);margin-top:8px">
+    👆 Click any subject to open its 30-page syllabus.
+  </p>
+
+</div>
+
+
+<div class="semester-slider-wrapper">
+
+<button
+  class="semester-btn semester-left"
+  onclick="slideSemester(-1)">
+  ❮
+</button>
+
+
+<div
+  class="semester-slider"
+  id="semesterSlider">
+
+
+<!-- SEMESTER 1 -->
+
+<div class="semester">
+
+<div class="semester-title">
+
+<h2>
+Semester 1 📚
+</h2>
+
+<span class="badge">
+7 SUBJECTS
+</span>
+
+</div>
+
+<div
+  class="subjects"
+  id="sem1">
+</div>
+
+</div>
+
+
+<!-- SEMESTER 2 -->
+
+<div class="semester">
+
+<div class="semester-title">
+
+<h2>
+Semester 2 📖
+</h2>
+
+<span class="badge">
+7 SUBJECTS
+</span>
+
+</div>
+
+<div
+  class="subjects"
+  id="sem2">
+</div>
+
+</div>
+
+
+<!-- SEMESTER 3 -->
+
+<div class="semester">
+
+<div class="semester-title">
+
+<h2>
+Semester 3 💻
+</h2>
+
+<span class="badge">
+7 SUBJECTS
+</span>
+
+</div>
+
+<div
+  class="subjects"
+  id="sem3">
+</div>
+
+</div>
+
+
+</div>
+
+
+<button
+  class="semester-btn semester-right"
+  onclick="slideSemester(1)">
+  ❯
+</button>
+
+</div>
+
+
+<div class="semester-dots">
+
+<span
+  class="dot active"
+  onclick="goToSemester(0)">
+</span>
+
+<span
+  class="dot"
+  onclick="goToSemester(1)">
+</span>
+
+<span
+  class="dot"
+  onclick="goToSemester(2)">
+</span>
+
+</div>
+
+</section>
+
+
+<!-- ================= TIMETABLE ================= -->
+
+<section id="timetable">
+
+<div class="section-header">
+
+<small>
+Weekly Schedule
+</small>
+
+<h2>
+Sample CSE Timetable 🗓️
+</h2>
+
+</div>
+
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+
+<th>Time</th>
+<th>Monday</th>
+<th>Tuesday</th>
+<th>Wednesday</th>
+<th>Thursday</th>
+<th>Friday</th>
+<th>Saturday</th>
+
+</tr>
+
+
+<tr>
+
+<td>9:00 - 10:00</td>
+
+<td>M1</td>
+<td>BPC</td>
+<td>Chemistry</td>
+<td>OS</td>
+<td>Web Dev</td>
+<td>M2</td>
+
+</tr>
+
+
+<tr>
+
+<td>10:00 - 11:00</td>
+
+<td>FEE</td>
+<td>M1</td>
+<td>BPC</td>
+<td>EVS</td>
+<td>Engineering Physics</td>
+<td>APC</td>
+
+</tr>
+
+
+<tr>
+
+<td>11:00 - 12:00</td>
+
+<td>OS</td>
+<td>Web Dev</td>
+<td>M1</td>
+<td>BPC</td>
+<td>CNC</td>
+<td>Communication Skills</td>
+
+</tr>
+
+
+<tr>
+
+<td>12:00 - 1:00</td>
+
+<td colspan="6">
+🍱 LUNCH BREAK
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>1:00 - 2:00</td>
+
+<td>BPC Lab</td>
+<td>Web Dev Lab</td>
+<td>Physics Lab</td>
+<td>OS Lab</td>
+<td>AWD</td>
+<td>APC</td>
+
+</tr>
+
+
+<tr>
+
+<td>2:00 - 3:00</td>
+
+<td>Data Structures</td>
+<td>DAA</td>
+<td>OPPS with C++</td>
+<td>Automata</td>
+<td>Cyber Security</td>
+<td>Mini Project</td>
+
+</tr>
+
+
+<tr>
+
+<td>3:00 - 4:00</td>
+
+<td>Software Engineering</td>
+<td>Software Quality Assurance</td>
+<td>OPPS with C++ Lab</td>
+<td>Mini Project</td>
+<td>—</td>
+<td>Project Work</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- ================= ASSIGNMENTS ================= -->
+
+<section>
+
+<div class="section-header">
+
+<small>
+Stay Organized
+</small>
+
+<h2>
+Assignments & Tasks 📝
+</h2>
+
+</div>
+
+
+<div class="assignments">
+
+<div class="assignment">
+
+<div>
+<h3>BPC - Basic Programming with C</h3>
+<p>Practice variables, loops, arrays and functions.</p>
+</div>
+
+<span class="deadline">
+Aug 15
+</span>
+
+</div>
+
+
+<div class="assignment">
+
+<div>
+<h3>APC - Advanced Programming with C</h3>
+<p>Practice pointers, structures and file handling.</p>
+</div>
+
+<span class="deadline">
+Aug 18
+</span>
+
+</div>
+
+
+<div class="assignment">
+
+<div>
+<h3>Software Engineering</h3>
+<p>Prepare SDLC models, requirements and SRS.</p>
+</div>
+
+<span class="deadline">
+Aug 20
+</span>
+
+</div>
+
+
+<div class="assignment">
+
+<div>
+<h3>OPPS with C++</h3>
+<p>Practice classes, objects, inheritance and polymorphism.</p>
+</div>
+
+<span class="deadline">
+Aug 22
+</span>
+
+</div>
+
+
+<div class="assignment">
+
+<div>
+<h3>Mini Project</h3>
+<p>Prepare project idea, design and implementation.</p>
+</div>
+
+<span class="deadline">
+Aug 25
+</span>
+
+</div>
+
+
+<div class="assignment">
+
+<div>
+<h3>Software Quality Assurance</h3>
+<p>Study testing, quality standards and QA techniques.</p>
+</div>
+
+<span class="deadline">
+Aug 28
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- ================= ANNOUNCEMENTS ================= -->
+
+<section>
+
+<div class="section-header">
+
+<small>
+What's New?
+</small>
+
+<h2>
+Announcements 🔔
+</h2>
+
+</div>
+
+
+<div class="announcement">
+
+<h3>
+📢 Academic Update
+</h3>
+
+<p>
+Click any subject above to open its detailed
+30-page study syllabus.
+</p>
+
+</div>
+
+
+<div class="announcement">
+
+<h3>
+💻 Programming Practice
+</h3>
+
+<p>
+Practice BPC, APC, Data Structures and
+OPPS with C++ regularly.
+</p>
+
+</div>
+
+
+<div class="announcement">
+
+<h3>
+🛡️ Software Quality
+</h3>
+
+<p>
+Learn software testing, verification,
+validation and quality assurance.
+</p>
+
+</div>
+
+</section>
+
+
+</main>
+
+
+<!-- ================= FOOTER ================= -->
+
+<footer>
+
+<h2>
+CSE<span>Verse</span> 🚀
+</h2>
+
+<p style="margin-top:10px">
+Learn • Code • Build • Innovate
+</p>
+
+<p style="margin-top:20px;color:#8d96ae">
+© 2026 CSEVerse • CSE Student Portal
+</p>
+
+</footer>
+
+
+<!-- ================= SYLLABUS READER ================= -->
+
+<div id="reader">
+
+<div class="reader-box">
+
+<div class="reader-top">
+
+<div>
+
+<h1 id="readerTitle">
+Subject
+</h1>
+
+<div
+  class="reader-meta"
+  id="readerMeta">
+</div>
+
+</div>
+
+
+<button
+  class="close-btn"
+  onclick="closeReader()">
+
+✕ Close
+
+</button>
+
+</div>
+
+
+<div
+  class="syllabus-page"
+  id="syllabusPage">
+</div>
+
+
+<div class="reader-nav">
+
+<button
+  id="prevBtn"
+  onclick="changePage(-1)">
+
+← Previous
+
+</button>
+
+
+<span
+  class="page-number"
+  id="pageNumber">
+
+Page 1 / 30
+
+</span>
+
+
+<button
+  id="nextBtn"
+  onclick="changePage(1)">
+
+Next →
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<script>
+
+
+/* =========================================================
+   SUBJECT DATABASE
+========================================================= */
+
+const subjects = {
+
+sem1:[
+
+{
+icon:"🧪",
+name:"Chemistry",
+desc:"Engineering chemistry, materials, corrosion and polymers.",
+topics:[
+"Atomic Structure and Chemical Bonding",
+"Engineering Materials",
+"Water Chemistry",
+"Corrosion",
+"Electrochemistry",
+"Polymers",
+"Nanomaterials",
+"Green Chemistry",
+"Fuels",
+"Energy Sources"
+]
+},
+
+{
+icon:"📐",
+name:"Mathematics I (M1)",
+desc:"Calculus, matrices, differential equations and applications.",
+topics:[
+"Limits and Continuity",
+"Differentiation",
+"Partial Differentiation",
+"Applications of Derivatives",
+"Integration",
+"Definite Integrals",
+"Multiple Integrals",
+"Matrix Algebra",
+"Eigenvalues and Eigenvectors",
+"Differential Equations"
+]
+},
+
+{
+icon:"💻",
+name:"Operating Systems (OS)",
+desc:"Processes, threads, scheduling, memory and file systems.",
+topics:[
+"Introduction to Operating Systems",
+"OS Structures",
+"Processes",
+"Process Scheduling",
+"Threads",
+"Synchronization",
+"Deadlocks",
+"Memory Management",
+"Virtual Memory",
+"File Systems"
+]
+},
+
+{
+icon:"⚡",
+name:"Fundamentals of Electrical Engineering (FEE)",
+desc:"DC/AC circuits, electrical machines and measurements.",
+topics:[
+"Basic Electrical Concepts",
+"DC Circuits",
+"Network Theorems",
+"AC Circuits",
+"Three Phase Systems",
+"Transformers",
+"DC Machines",
+"AC Machines",
+"Electrical Measurements",
+"Electrical Safety"
+]
+},
+
+{
+icon:"👨‍💻",
+name:"Basic Programming with C (BPC)",
+desc:"C programming fundamentals and problem solving.",
+topics:[
+"Introduction to C",
+"Variables and Data Types",
+"Operators",
+"Input and Output",
+"Decision Making",
+"Loops",
+"Functions",
+"Arrays",
+"Strings",
+"Pointers",
+"Structures",
+"Unions",
+"File Handling",
+"Dynamic Memory"
+]
+},
+
+{
+icon:"🌐",
+name:"Web Development",
+desc:"HTML, CSS, JavaScript and responsive websites.",
+topics:[
+"Internet Fundamentals",
+"HTML Basics",
+"HTML Elements",
+"Forms",
+"Tables",
+"CSS Fundamentals",
+"CSS Selectors",
+"Box Model",
+"Flexbox",
+"Responsive Design",
+"JavaScript Basics",
+"DOM",
+"Events",
+"Web Forms"
+]
+},
+
+{
+icon:"🌱",
+name:"Environmental Studies (EVS)",
+desc:"Environment, ecosystems, pollution and sustainability.",
+topics:[
+"Introduction to Environment",
+"Ecosystems",
+"Natural Resources",
+"Biodiversity",
+"Air Pollution",
+"Water Pollution",
+"Soil Pollution",
+"Noise Pollution",
+"Climate Change",
+"Waste Management",
+"Sustainable Development"
+]
+}
+
+],
+
+
+sem2:[
+
+{
+icon:"📐",
+name:"Mathematics II (M2)",
+desc:"Advanced engineering mathematics and applications.",
+topics:[
+"Fourier Series",
+"Fourier Transform",
+"Laplace Transform",
+"Inverse Laplace Transform",
+"Partial Differential Equations",
+"Complex Variables",
+"Vector Calculus",
+"Probability",
+"Statistics",
+"Numerical Methods"
+]
+},
+
+{
+icon:"🔬",
+name:"Engineering Physics",
+desc:"Optics, quantum physics, semiconductors and modern physics.",
+topics:[
+"Wave Optics",
+"Interference",
+"Diffraction",
+"Polarization",
+"Quantum Mechanics",
+"Wave Particle Duality",
+"Semiconductor Physics",
+"Lasers",
+"Fiber Optics",
+"Nanotechnology",
+"Modern Physics",
+"Engineering Applications"
+]
+},
+
+{
+icon:"💻",
+name:"Advanced Programming with C (APC)",
+desc:"Advanced C programming concepts.",
+topics:[
+"Advanced Functions",
+"Pointers",
+"Pointer Arithmetic",
+"Arrays and Pointers",
+"Structures",
+"Unions",
+"Enumerations",
+"Dynamic Memory Allocation",
+"Linked Structures",
+"File Handling",
+"Command Line Arguments",
+"Preprocessor",
+"Advanced Problem Solving"
+]
+},
+
+{
+icon:"🌐",
+name:"Computer Network Communication (CNC)",
+desc:"Networks, protocols and communication systems.",
+topics:[
+"Introduction to Networks",
+"Network Topologies",
+"OSI Model",
+"TCP/IP Model",
+"Physical Layer",
+"Data Link Layer",
+"Error Detection",
+"MAC Protocols",
+"IP Addressing",
+"Routing",
+"Transport Layer",
+"TCP and UDP",
+"Application Layer",
+"Network Security"
+]
+},
+
+{
+icon:"🗣️",
+name:"Communication Skills (CS)",
+desc:"Communication, presentations, writing and professional skills.",
+topics:[
+"Communication Process",
+"Verbal Communication",
+"Non-Verbal Communication",
+"Listening Skills",
+"Reading Skills",
+"Technical Writing",
+"Report Writing",
+"Email Writing",
+"Presentation Skills",
+"Group Discussion",
+"Interview Skills",
+"Professional Ethics"
+]
+},
+
+{
+icon:"🚀",
+name:"Advanced Web Development (AWD)",
+desc:"Advanced web technologies and application development.",
+topics:[
+"Advanced HTML",
+"Advanced CSS",
+"JavaScript ES6",
+"DOM Manipulation",
+"Events",
+"Form Validation",
+"JSON",
+"APIs",
+"Asynchronous JavaScript",
+"Fetch",
+"Responsive Applications",
+"Web Security",
+"Web Storage",
+"Deployment"
+]
+},
+
+{
+icon:"⚙️",
+name:"Software Engineering",
+desc:"Software development, requirements, design, testing and maintenance.",
+topics:[
+"Introduction to Software Engineering",
+"Software Crisis",
+"Software Process",
+"SDLC",
+"Waterfall Model",
+"Prototype Model",
+"Spiral Model",
+"Agile Development",
+"Requirements Engineering",
+"Functional Requirements",
+"Non Functional Requirements",
+"SRS",
+"Software Design",
+"UML",
+"Testing",
+"Maintenance",
+"Project Management",
+"Software Metrics"
+]
+}
+
+],
+
+
+sem3:[
+
+{
+icon:"🌳",
+name:"Data Structures",
+desc:"Arrays, linked lists, stacks, queues, trees, graphs and hashing.",
+topics:[
+"Introduction to Data Structures",
+"Algorithm Analysis",
+"Arrays",
+"Linked Lists",
+"Singly Linked List",
+"Doubly Linked List",
+"Stacks",
+"Queues",
+"Circular Queue",
+"Priority Queue",
+"Trees",
+"Binary Trees",
+"Binary Search Trees",
+"AVL Trees",
+"Heaps",
+"Graphs",
+"Graph Traversal",
+"Hashing",
+"Searching",
+"Sorting"
+]
+},
+
+{
+icon:"🧠",
+name:"Design and Analysis of Algorithms",
+desc:"Algorithm design, complexity, searching, sorting and optimization.",
+topics:[
+"Algorithm Fundamentals",
+"Time Complexity",
+"Space Complexity",
+"Asymptotic Notations",
+"Divide and Conquer",
+"Binary Search",
+"Merge Sort",
+"Quick Sort",
+"Greedy Algorithms",
+"Dynamic Programming",
+"Backtracking",
+"Branch and Bound",
+"Graph Algorithms",
+"Minimum Spanning Tree",
+"Shortest Path",
+"NP Problems"
+]
+},
+
+{
+icon:"💻",
+name:"OPPS with C++",
+desc:"Object-oriented programming using C++.",
+topics:[
+"Introduction to OOP",
+"C++ Basics",
+"Classes",
+"Objects",
+"Constructors",
+"Destructors",
+"Encapsulation",
+"Data Abstraction",
+"Functions",
+"Function Overloading",
+"Operator Overloading",
+"Inheritance",
+"Multiple Inheritance",
+"Polymorphism",
+"Virtual Functions",
+"Abstract Classes",
+"Templates",
+"Exception Handling",
+"File Handling",
+"STL"
+]
+},
+
+{
+icon:"🤖",
+name:"Automata Theory",
+desc:"Finite automata, regular languages, grammars and Turing machines.",
+topics:[
+"Introduction to Automata",
+"Finite Automata",
+"DFA",
+"NFA",
+"NFA to DFA",
+"Regular Expressions",
+"Regular Languages",
+"Pumping Lemma",
+"Context Free Grammar",
+"Parse Trees",
+"Pushdown Automata",
+"Context Free Languages",
+"Turing Machines",
+"Decidability",
+"Computability"
+]
+},
+
+{
+icon:"🔐",
+name:"Cyber Security",
+desc:"Cyber threats, cryptography, authentication and protection.",
+topics:[
+"Introduction to Cyber Security",
+"Security Principles",
+"Cyber Threats",
+"Malware",
+"Phishing",
+"Social Engineering",
+"Cryptography",
+"Symmetric Encryption",
+"Asymmetric Encryption",
+"Hashing",
+"Authentication",
+"Access Control",
+"Network Security",
+"Web Security",
+"Cyber Laws",
+"Digital Forensics"
+]
+},
+
+{
+icon:"🚀",
+name:"Mini Project",
+desc:"Practical software project development.",
+topics:[
+"Problem Identification",
+"Problem Statement",
+"Literature Survey",
+"Existing System",
+"Proposed System",
+"Feasibility Study",
+"Requirement Gathering",
+"Functional Requirements",
+"Non Functional Requirements",
+"SRS",
+"System Design",
+"UML",
+"Database Design",
+"UI Design",
+"Implementation",
+"Testing",
+"Debugging",
+"Documentation",
+"Presentation",
+"Project Demonstration"
+]
+},
+
+{
+icon:"🛡️",
+name:"Software Quality Assurance",
+desc:"Software quality, testing, verification, validation and QA.",
+topics:[
+"Introduction to Software Quality",
+"Quality Concepts",
+"Software Quality Assurance",
+"Quality Planning",
+"Quality Control",
+"Quality Management",
+"Software Testing Fundamentals",
+"Verification",
+"Validation",
+"Test Planning",
+"Test Cases",
+"Test Data",
+"Black Box Testing",
+"White Box Testing",
+"Unit Testing",
+"Integration Testing",
+"System Testing",
+"Acceptance Testing",
+"Automation Testing",
+"Quality Standards",
+"Software Metrics",
+"Defect Management",
+"Continuous Improvement"
+]
+}
+
+]
+
+};
+
+
+/* =========================================================
+   CREATE SUBJECT CARDS
+========================================================= */
+
+function createSubjects(){
+
+  Object.keys(subjects).forEach(semester=>{
+
+    const container =
+      document.getElementById(semester);
+
+    subjects[semester].forEach((subject,index)=>{
+
+      const card =
+        document.createElement("div");
+
+      card.className="subject";
+
+      card.onclick=()=>{
+        openReader(
+          subject,
+          semester,
+          index
+        );
+      };
+
+      card.innerHTML=`
+
+        <div class="subject-icon">
+          ${subject.icon}
+        </div>
+
+        <h3>
+          ${subject.name}
+        </h3>
+
+        <p>
+          ${subject.desc}
+        </p>
+
+        <span class="click-text">
+          📖 Open 30-Page Syllabus →
+        </span>
+
+      `;
+
+      container.appendChild(card);
+
+    });
+
+  });
+
+}
+
+
+/* =========================================================
+   30 PAGE SYLLABUS GENERATOR
+========================================================= */
+
+let currentSubject=null;
+let currentPage=0;
+
+
+/*
+ Each subject gets exactly 30 pages.
+ Topics are distributed repeatedly across the
+ 30-page study structure.
+*/
+
+function generatePages(subject){
+
+  const pages=[];
+
+  const topics=subject.topics;
+
+  for(let i=0;i<30;i++){
+
+    const topic=
+      topics[i % topics.length];
+
+    const topicNumber=
+      (i % topics.length)+1;
+
+    pages.push({
+
+      title:
+        topic,
+
+      content:`
+
+        <span class="page-topic">
+          UNIT ${Math.floor(i/5)+1}
+        </span>
+
+        <h2>
+          ${topic}
+        </h2>
+
+        <h3>
+          📘 Overview
+        </h3>
+
+        <p>
+          This page introduces the important concepts
+          related to <strong>${topic}</strong>.
+          Students should understand the fundamental
+          definitions, principles, terminology and
+          practical applications of this topic.
+        </p>
+
+        <h3>
+          🎯 Learning Objectives
+        </h3>
+
+        <ul>
+
+          <li>
+            Understand the basic concepts of
+            ${topic}.
+          </li>
+
+          <li>
+            Identify important terminology
+            and principles.
+          </li>
+
+          <li>
+            Understand how the concept is used
+            in Computer Science and Engineering.
+          </li>
+
+          <li>
+            Apply the concept to simple
+            engineering problems.
+          </li>
+
+        </ul>
+
+        <h3>
+          💡 Important Points
+        </h3>
+
+        <p>
+          While studying ${topic}, focus on
+          definitions, diagrams, algorithms,
+          examples, advantages, limitations
+          and real-world applications.
+        </p>
+
+        <h3>
+          🧪 Practical / Example
+        </h3>
+
+        <p>
+          Students should prepare at least two
+          examples related to ${topic} and
+          practice explaining the concept
+          in their own words.
+        </p>
+
+        <h3>
+          📝 Examination Preparation
+        </h3>
+
+        <ul>
+
+          <li>Learn important definitions.</li>
+          <li>Practice short-answer questions.</li>
+          <li>Prepare long-answer explanations.</li>
+          <li>Practice diagrams where applicable.</li>
+          <li>Revise important keywords.</li>
+
+        </ul>
+
+      `
+
+    });
+
+  }
+
+  return pages;
+
+}
+
+
+/* =========================================================
+   OPEN READER
+========================================================= */
+
+function openReader(subject,semester,index){
+
+  currentSubject=subject;
+  currentPage=0;
+
+  const reader=
+    document.getElementById("reader");
+
+  reader.style.display="block";
+
+  document.body.style.overflow="hidden";
+
+  document.getElementById(
+    "readerTitle"
+  ).textContent=
+    subject.icon+" "+subject.name;
+
+  document.getElementById(
+    "readerMeta"
+  ).textContent=
+    "30-page syllabus • Click Previous / Next to study";
+
+  renderPage();
+
+}
+
+
+/* =========================================================
+   RENDER PAGE
+========================================================= */
+
+function renderPage(){
+
+  const pages=
+    generatePages(currentSubject);
+
+  const page=
+    pages[currentPage];
+
+  document.getElementById(
+    "syllabusPage"
+  ).innerHTML=
+    page.content;
+
+  document.getElementById(
+    "pageNumber"
+  ).textContent=
+    `Page ${currentPage+1} / 30`;
+
+  document.getElementById(
+    "prevBtn"
+  ).disabled=
+    currentPage===0;
+
+  document.getElementById(
+    "nextBtn"
+  ).disabled=
+    currentPage===29;
+
+}
+
+
+/* =========================================================
+   PAGE NAVIGATION
+========================================================= */
+
+function changePage(direction){
+
+  if(!currentSubject)
+    return;
+
+  currentPage+=direction;
+
+  if(currentPage<0)
+    currentPage=0;
+
+  if(currentPage>29)
+    currentPage=29;
+
+  renderPage();
+
+  document.getElementById(
+    "reader"
+  ).scrollTop=0;
+
+}
+
+
+/* =========================================================
+   CLOSE READER
+========================================================= */
+
+function closeReader(){
+
+  document.getElementById(
+    "reader"
+  ).style.display="none";
+
+  document.body.style.overflow="auto";
+
+  currentSubject=null;
+
+}
+
+
+/* =========================================================
+   KEYBOARD CONTROLS
+========================================================= */
+
+document.addEventListener(
+  "keydown",
+  function(event){
+
+    const reader=
+      document.getElementById("reader");
+
+    if(reader.style.display!=="block")
+      return;
+
+    if(event.key==="ArrowRight")
+      changePage(1);
+
+    if(event.key==="ArrowLeft")
+      changePage(-1);
+
+    if(event.key==="Escape")
+      closeReader();
+
+  }
+);
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+function toggleTheme(){
+
+  document.body.classList.toggle("dark");
+
+  const button=
+    document.querySelector(".theme-btn");
+
+  button.textContent=
+    document.body.classList.contains("dark")
+    ? "☀️"
+    : "🌙";
+
+}
+
+
+/* =========================================================
+   SEMESTER SLIDER
+========================================================= */
+
+const slider=
+  document.getElementById(
+    "semesterSlider"
+  );
+
+const dots=
+  document.querySelectorAll(".dot");
+
+let currentSemester=0;
+
+
+function goToSemester(index){
+
+  currentSemester=index;
+
+  slider.scrollTo({
+
+    left:
+      slider.clientWidth*index,
+
+    behavior:"smooth"
+
+  });
+
+  dots.forEach(
+    (dot,i)=>{
+
+      dot.classList.toggle(
+        "active",
+        i===index
+      );
+
+    }
+  );
+
+}
+
+
+function slideSemester(direction){
+
+  currentSemester+=direction;
+
+  if(currentSemester<0)
+    currentSemester=0;
+
+  if(currentSemester>2)
+    currentSemester=2;
+
+  goToSemester(currentSemester);
+
+}
+
+
+/* =========================================================
+   TOUCH / SWIPE SUPPORT
+========================================================= */
+
+let touchStartX=0;
+let touchEndX=0;
+
+
+slider.addEventListener(
+  "touchstart",
+  function(event){
+
+    touchStartX=
+      event.changedTouches[0].screenX;
+
+  },
+  {passive:true}
+);
+
+
+slider.addEventListener(
+  "touchend",
+  function(event){
+
+    touchEndX=
+      event.changedTouches[0].screenX;
+
+    const distance=
+      touchStartX-touchEndX;
+
+    if(Math.abs(distance)>60){
+
+      if(distance>0)
+        slideSemester(1);
+
+      else
+        slideSemester(-1);
+
+    }
+
+  },
+  {passive:true}
+);
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+createSubjects();
+
+</script>
+
+</body>
+</html>

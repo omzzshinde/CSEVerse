@@ -1,0 +1,4685 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>CSEVerse - CSE Student Portal</title>
+
+<style>
+
+:root{
+  --primary:#6c63ff;
+  --secondary:#00c6ff;
+  --pink:#ff4ecd;
+  --green:#00d4a8;
+  --orange:#ff9f43;
+  --red:#ef4444;
+  --bg:#f5f7ff;
+  --card:#ffffff;
+  --text:#18213f;
+  --muted:#6b7280;
+  --border:rgba(120,120,120,.15);
+  --shadow:0 15px 40px rgba(36,41,94,.12);
+}
+
+body.dark{
+  --bg:#0c1020;
+  --card:#191f37;
+  --text:#f4f7ff;
+  --muted:#aab1c5;
+  --border:rgba(255,255,255,.1);
+  --shadow:0 15px 40px rgba(0,0,0,.4);
+}
+
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
+  font-family:"Segoe UI",Arial,sans-serif;
+}
+
+html{
+  scroll-behavior:smooth;
+}
+
+body{
+  background:var(--bg);
+  color:var(--text);
+  overflow-x:hidden;
+  transition:.3s;
+}
+
+
+/* =========================================================
+   NAVBAR
+========================================================= */
+
+.navbar{
+  position:sticky;
+  top:0;
+  z-index:1000;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:16px 6%;
+  background:rgba(20,25,55,.95);
+  backdrop-filter:blur(15px);
+  color:white;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:800;
+}
+
+.logo span{
+  color:#00c6ff;
+}
+
+.nav-links{
+  display:flex;
+  gap:20px;
+  list-style:none;
+}
+
+.nav-links a{
+  color:white;
+  text-decoration:none;
+  transition:.2s;
+}
+
+.nav-links a:hover{
+  color:#00c6ff;
+}
+
+.theme-btn{
+  border:none;
+  background:rgba(255,255,255,.15);
+  color:white;
+  width:40px;
+  height:40px;
+  border-radius:50%;
+  cursor:pointer;
+  font-size:18px;
+}
+
+
+/* =========================================================
+   HERO
+========================================================= */
+
+.hero{
+  width:88%;
+  margin:45px auto;
+  min-height:400px;
+  border-radius:30px;
+  padding:60px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  color:white;
+
+  background:
+    linear-gradient(
+      135deg,
+      #6259ed,
+      #00a8df,
+      #ff4ecd
+    );
+
+  box-shadow:0 25px 70px rgba(75,70,180,.35);
+}
+
+.hero-content{
+  max-width:650px;
+}
+
+.hero-badge{
+  display:inline-block;
+  background:rgba(255,255,255,.18);
+  padding:8px 15px;
+  border-radius:30px;
+  margin-bottom:18px;
+}
+
+.hero h1{
+  font-size:50px;
+  margin-bottom:18px;
+}
+
+.hero h1 span{
+  color:#fff59d;
+}
+
+.hero p{
+  font-size:17px;
+  line-height:1.7;
+}
+
+.hero-buttons{
+  margin-top:25px;
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+}
+
+.btn{
+  display:inline-block;
+  padding:13px 22px;
+  border-radius:12px;
+  text-decoration:none;
+  font-weight:600;
+  cursor:pointer;
+}
+
+.btn-primary{
+  background:white;
+  color:#5148d8;
+}
+
+.btn-outline{
+  color:white;
+  border:1px solid rgba(255,255,255,.5);
+}
+
+.hero-icon{
+  font-size:140px;
+}
+
+
+/* =========================================================
+   GENERAL
+========================================================= */
+
+.container{
+  width:88%;
+  max-width:1400px;
+  margin:auto;
+}
+
+.section-header{
+  margin:55px 0 25px;
+}
+
+.section-header small{
+  color:var(--primary);
+  font-weight:700;
+  text-transform:uppercase;
+  letter-spacing:2px;
+}
+
+.section-header h2{
+  font-size:32px;
+  margin-top:5px;
+}
+
+
+/* =========================================================
+   DASHBOARD
+========================================================= */
+
+.dashboard{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+}
+
+.dash-card{
+  padding:25px;
+  background:var(--card);
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  transition:.3s;
+}
+
+.dash-card:hover{
+  transform:translateY(-7px);
+}
+
+.dash-icon{
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  border-radius:16px;
+  font-size:25px;
+  margin-bottom:18px;
+}
+
+.purple{
+  background:#e9e7ff;
+}
+
+.blue{
+  background:#ddf6ff;
+}
+
+.pink{
+  background:#ffe0f5;
+}
+
+.green{
+  background:#dcfff5;
+}
+
+.orange{
+  background:#fff0dc;
+}
+
+.dash-card p{
+  color:var(--muted);
+  margin-top:7px;
+}
+
+
+/* =========================================================
+   SEMESTER
+========================================================= */
+
+.semester-slider-wrapper{
+  position:relative;
+}
+
+.semester-slider{
+  display:flex;
+  gap:30px;
+  overflow-x:auto;
+  scroll-behavior:smooth;
+  scroll-snap-type:x mandatory;
+  scrollbar-width:none;
+  padding:10px 5px 30px;
+}
+
+.semester-slider::-webkit-scrollbar{
+  display:none;
+}
+
+.semester{
+  flex:0 0 100%;
+  min-width:100%;
+  scroll-snap-align:start;
+}
+
+.semester-title{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+}
+
+.badge{
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--secondary)
+    );
+
+  color:white;
+  padding:8px 16px;
+  border-radius:30px;
+  font-size:13px;
+  font-weight:bold;
+}
+
+
+/* =========================================================
+   SUBJECTS
+========================================================= */
+
+.subjects{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+
+.subject{
+  background:var(--card);
+  border-radius:22px;
+  padding:25px;
+  box-shadow:var(--shadow);
+  transition:.3s;
+  position:relative;
+  overflow:hidden;
+  cursor:pointer;
+}
+
+.subject:hover{
+  transform:translateY(-8px);
+}
+
+.subject::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:5px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--primary),
+      var(--secondary),
+      var(--pink)
+    );
+}
+
+.subject-icon{
+  width:55px;
+  height:55px;
+  display:grid;
+  place-items:center;
+  background:rgba(108,99,255,.1);
+  border-radius:16px;
+  font-size:27px;
+  margin-bottom:18px;
+}
+
+.subject h3{
+  margin-bottom:10px;
+}
+
+.subject p{
+  color:var(--muted);
+  line-height:1.6;
+  font-size:14px;
+}
+
+.click-text{
+  display:block;
+  margin-top:15px;
+  color:var(--primary);
+  font-size:13px;
+  font-weight:bold;
+}
+
+
+/* =========================================================
+   SLIDER BUTTONS
+========================================================= */
+
+.semester-btn{
+  position:absolute;
+  top:50%;
+  transform:translateY(-50%);
+  width:48px;
+  height:48px;
+  border:none;
+  border-radius:50%;
+  background:var(--primary);
+  color:white;
+  font-size:22px;
+  cursor:pointer;
+  z-index:20;
+}
+
+.semester-btn:hover{
+  background:var(--secondary);
+}
+
+.semester-left{
+  left:-25px;
+}
+
+.semester-right{
+  right:-25px;
+}
+
+.semester-dots{
+  display:flex;
+  justify-content:center;
+  gap:10px;
+}
+
+.dot{
+  width:10px;
+  height:10px;
+  border-radius:50%;
+  background:#bbb;
+  cursor:pointer;
+}
+
+.dot.active{
+  width:28px;
+  border-radius:20px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--primary),
+      var(--secondary)
+    );
+}
+
+
+/* =========================================================
+   TABLE
+========================================================= */
+
+.table-wrapper{
+  overflow-x:auto;
+  border-radius:22px;
+  box-shadow:var(--shadow);
+}
+
+table{
+  width:100%;
+  min-width:900px;
+  border-collapse:collapse;
+  background:var(--card);
+}
+
+th{
+  background:
+    linear-gradient(
+      135deg,
+      #6259ed,
+      #00a8df
+    );
+
+  color:white;
+  padding:18px;
+}
+
+td{
+  padding:16px;
+  text-align:center;
+  border-bottom:1px solid var(--border);
+}
+
+
+/* =========================================================
+   TASK PORTAL
+========================================================= */
+
+.task-portal{
+  margin-top:20px;
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+
+.task-card{
+  background:var(--card);
+  padding:25px;
+  border-radius:22px;
+  box-shadow:var(--shadow);
+  position:relative;
+  overflow:hidden;
+  transition:.3s;
+}
+
+.task-card:hover{
+  transform:translateY(-7px);
+}
+
+.task-card::before{
+  content:"";
+  position:absolute;
+  top:0;
+  left:0;
+  width:100%;
+  height:5px;
+  background:
+    linear-gradient(
+      90deg,
+      var(--primary),
+      var(--secondary)
+    );
+}
+
+.task-card-icon{
+  font-size:38px;
+  margin-bottom:15px;
+}
+
+.task-card h3{
+  margin-bottom:8px;
+}
+
+.task-card p{
+  color:var(--muted);
+  line-height:1.6;
+  margin-bottom:18px;
+}
+
+.task-btn{
+  border:none;
+  padding:11px 18px;
+  border-radius:10px;
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--secondary)
+    );
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+.task-btn:hover{
+  transform:scale(1.03);
+}
+
+
+/* =========================================================
+   ASSIGNMENTS
+========================================================= */
+
+.assignments{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:18px;
+}
+
+.assignment{
+  background:var(--card);
+  padding:22px;
+  border-radius:18px;
+  box-shadow:var(--shadow);
+  display:flex;
+  justify-content:space-between;
+  gap:20px;
+}
+
+.assignment p{
+  color:var(--muted);
+  margin-top:7px;
+}
+
+.deadline{
+  background:#ffe5e5;
+  color:#ef4444;
+  padding:7px 12px;
+  border-radius:20px;
+  height:fit-content;
+  white-space:nowrap;
+}
+
+
+/* =========================================================
+   ANNOUNCEMENTS
+========================================================= */
+
+.announcement{
+  background:var(--card);
+  padding:22px;
+  border-radius:18px;
+  margin-bottom:15px;
+  box-shadow:var(--shadow);
+}
+
+.announcement h3{
+  color:var(--primary);
+  margin-bottom:8px;
+}
+
+.announcement p{
+  color:var(--muted);
+}
+
+
+/* =========================================================
+   SYLLABUS READER
+========================================================= */
+
+#reader{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:5000;
+  background:rgba(5,8,20,.96);
+  backdrop-filter:blur(10px);
+  overflow-y:auto;
+  padding:25px;
+}
+
+.reader-box{
+  width:100%;
+  max-width:1100px;
+  min-height:90vh;
+  margin:auto;
+  background:var(--card);
+  color:var(--text);
+  border-radius:28px;
+  padding:35px;
+  box-shadow:0 30px 90px rgba(0,0,0,.5);
+}
+
+.reader-top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:20px;
+}
+
+.reader-top h1{
+  font-size:32px;
+}
+
+.reader-meta{
+  color:var(--muted);
+  margin-top:8px;
+}
+
+.close-btn{
+  border:none;
+  background:#ef4444;
+  color:white;
+  padding:12px 18px;
+  border-radius:12px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+.syllabus-page{
+  min-height:540px;
+  padding:35px 10px;
+  line-height:1.8;
+}
+
+.syllabus-page h2{
+  font-size:30px;
+  color:var(--primary);
+  margin-bottom:15px;
+}
+
+.syllabus-page h3{
+  margin-top:25px;
+  margin-bottom:10px;
+}
+
+.syllabus-page p{
+  color:var(--text);
+  margin-bottom:15px;
+}
+
+.syllabus-page ul{
+  padding-left:25px;
+}
+
+.syllabus-page li{
+  margin-bottom:8px;
+}
+
+.page-topic{
+  display:inline-block;
+  padding:7px 14px;
+  border-radius:20px;
+  background:rgba(108,99,255,.1);
+  color:var(--primary);
+  font-weight:bold;
+  margin-bottom:20px;
+}
+
+.reader-nav{
+  border-top:1px solid var(--border);
+  padding-top:20px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+}
+
+.reader-nav button{
+  border:none;
+  padding:13px 22px;
+  border-radius:12px;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--secondary)
+    );
+}
+
+.reader-nav button:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.page-number{
+  color:var(--muted);
+  font-weight:bold;
+}
+
+/* =========================================================
+   ADMIN WORKSPACE
+========================================================= */
+.nav-action{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.12);color:#fff;padding:9px 14px;border-radius:10px;cursor:pointer;font-weight:700}
+.admin-layer,.dialog-layer{display:none;position:fixed;inset:0;z-index:7000;background:rgba(6,9,25,.86);backdrop-filter:blur(12px);overflow:auto}
+.admin-shell{display:grid;grid-template-columns:245px 1fr;min-height:100vh;background:var(--bg);color:var(--text)}
+.admin-sidebar{background:#121933;color:#fff;padding:28px 18px;position:sticky;top:0;height:100vh}.admin-brand{font-size:22px;font-weight:800;margin:0 10px 32px}.admin-brand span{color:var(--secondary)}
+.admin-nav button{display:block;width:100%;text-align:left;border:0;background:transparent;color:#c7cbe0;border-radius:10px;padding:13px;margin:4px 0;cursor:pointer;font:inherit}.admin-nav button:hover,.admin-nav button.active{color:#fff;background:rgba(108,99,255,.55)}
+.admin-main{padding:34px;max-width:1500px;width:100%;margin:auto}.admin-top{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;margin-bottom:28px}.admin-top h1{font-size:30px}.admin-top p{color:var(--muted);margin-top:6px}.admin-grid{display:grid;grid-template-columns:repeat(5,minmax(130px,1fr));gap:16px}.admin-stat,.panel,.builder-unit{background:var(--card);border:1px solid var(--border);box-shadow:var(--shadow);border-radius:18px;padding:20px}.admin-stat small{color:var(--muted)}.admin-stat strong{display:block;font-size:28px;color:var(--primary);margin-top:7px}
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:18px}.field,.toolbar input,.toolbar select{border:1px solid var(--border);background:var(--card);color:var(--text);border-radius:10px;padding:11px 12px;font:inherit}.toolbar input{min-width:220px;flex:1}.button{border:0;border-radius:10px;padding:11px 15px;font:inherit;font-weight:700;cursor:pointer;background:linear-gradient(135deg,var(--primary),var(--secondary));color:#fff}.button.secondary{background:var(--card);color:var(--text);border:1px solid var(--border)}.button.danger{background:var(--red)}.button:disabled{opacity:.55;cursor:wait}
+.admin-table{width:100%;border-collapse:collapse}.admin-table th,.admin-table td{text-align:left;padding:13px 10px;border-bottom:1px solid var(--border);vertical-align:top}.admin-table th{font-size:12px;text-transform:uppercase;color:var(--muted)}.status{display:inline-block;border-radius:99px;padding:4px 9px;font-size:12px;font-weight:700}.status.published{background:rgba(0,212,168,.14);color:#087a65}.status.draft{background:rgba(255,159,67,.16);color:#a75b00}.row-actions{display:flex;flex-wrap:wrap;gap:6px}.tiny{padding:7px 9px;font-size:12px}
+.builder-head{display:flex;justify-content:space-between;gap:16px;align-items:center;margin-bottom:18px}.builder-unit{margin:14px 0}.unit-head{display:flex;justify-content:space-between;align-items:flex-start;gap:14px}.unit-head h3{margin:5px 0}.topic-row{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:11px;margin-top:9px;background:rgba(108,99,255,.05);border:1px solid var(--border);border-radius:10px;cursor:grab}.drag{color:var(--muted);font-size:18px}.empty{color:var(--muted);padding:25px;text-align:center}.dialog{max-width:780px;margin:5vh auto;background:var(--card);color:var(--text);padding:26px;border-radius:20px;box-shadow:var(--shadow)}.dialog h2{margin-bottom:18px}.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:14px}.form-grid label{display:grid;gap:6px;font-size:13px;font-weight:700}.form-grid .wide{grid-column:1/-1}.form-grid textarea{min-height:94px;resize:vertical}.dialog-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:20px}.notice{position:fixed;right:20px;bottom:20px;z-index:9000;max-width:360px;padding:14px 17px;border-radius:12px;background:#18213f;color:#fff;box-shadow:var(--shadow);transform:translateY(110px);transition:.25s}.notice.show{transform:translateY(0)}.notice.error{background:#b42318}.topic-content{line-height:1.75}.topic-content pre{background:#111827;color:#e5e7eb;padding:14px;border-radius:10px;overflow:auto}.topic-content a{color:var(--primary)}
+@media(max-width:850px){.admin-shell{grid-template-columns:1fr}.admin-sidebar{height:auto;position:relative;padding:14px;display:flex;gap:12px;align-items:center;overflow:auto}.admin-brand{margin:0;white-space:nowrap}.admin-nav{display:flex}.admin-nav button{white-space:nowrap;padding:9px}.admin-main{padding:22px 14px}.admin-grid{grid-template-columns:repeat(2,1fr)}.admin-table thead{display:none}.admin-table,.admin-table tbody,.admin-table tr,.admin-table td{display:block;width:100%}.admin-table tr{padding:11px 0;border-bottom:1px solid var(--border)}.admin-table td{border:0;padding:4px 0}.admin-table td:before{content:attr(data-label);display:block;color:var(--muted);font-size:11px;text-transform:uppercase}.form-grid{grid-template-columns:1fr}.form-grid .wide{grid-column:auto}}
+
+
+/* =========================================================
+   QUIZ MODAL
+========================================================= */
+
+#quizModal{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:6000;
+  background:rgba(5,8,20,.96);
+  backdrop-filter:blur(12px);
+  overflow-y:auto;
+  padding:25px;
+}
+
+.quiz-box{
+  width:100%;
+  max-width:900px;
+  margin:20px auto;
+  background:var(--card);
+  color:var(--text);
+  border-radius:28px;
+  padding:30px;
+  box-shadow:0 30px 90px rgba(0,0,0,.5);
+}
+
+.quiz-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:20px;
+  border-bottom:1px solid var(--border);
+  padding-bottom:20px;
+}
+
+.quiz-header h1{
+  font-size:28px;
+}
+
+.quiz-meta{
+  color:var(--muted);
+  margin-top:6px;
+}
+
+.quiz-timer{
+  background:#ffe5e5;
+  color:#ef4444;
+  padding:10px 16px;
+  border-radius:20px;
+  font-weight:800;
+  white-space:nowrap;
+}
+
+.quiz-progress{
+  margin:25px 0;
+}
+
+.progress-info{
+  display:flex;
+  justify-content:space-between;
+  color:var(--muted);
+  margin-bottom:8px;
+  font-size:14px;
+}
+
+.progress-bar{
+  height:10px;
+  border-radius:20px;
+  background:rgba(120,120,120,.15);
+  overflow:hidden;
+}
+
+.progress-fill{
+  height:100%;
+  width:0%;
+  border-radius:20px;
+
+  background:
+    linear-gradient(
+      90deg,
+      var(--primary),
+      var(--secondary)
+    );
+
+  transition:.3s;
+}
+
+.question-card{
+  background:rgba(108,99,255,.05);
+  border:1px solid var(--border);
+  padding:25px;
+  border-radius:20px;
+}
+
+.question-number{
+  display:inline-block;
+  padding:6px 12px;
+  border-radius:20px;
+  background:rgba(108,99,255,.1);
+  color:var(--primary);
+  font-size:13px;
+  font-weight:bold;
+  margin-bottom:15px;
+}
+
+.question-card h2{
+  font-size:22px;
+  line-height:1.5;
+  margin-bottom:22px;
+}
+
+.options{
+  display:grid;
+  gap:12px;
+}
+
+.option{
+  display:flex;
+  align-items:center;
+  gap:12px;
+  padding:16px;
+  border:2px solid var(--border);
+  border-radius:14px;
+  cursor:pointer;
+  transition:.2s;
+}
+
+.option:hover{
+  border-color:var(--primary);
+  background:rgba(108,99,255,.06);
+}
+
+.option.selected{
+  border-color:var(--primary);
+  background:rgba(108,99,255,.12);
+}
+
+.option input{
+  accent-color:var(--primary);
+  transform:scale(1.2);
+}
+
+.quiz-navigation{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:15px;
+  margin-top:25px;
+}
+
+.quiz-nav-btn{
+  border:none;
+  padding:13px 22px;
+  border-radius:12px;
+  color:white;
+  font-weight:bold;
+  cursor:pointer;
+
+  background:
+    linear-gradient(
+      135deg,
+      var(--primary),
+      var(--secondary)
+    );
+}
+
+.quiz-nav-btn:disabled{
+  opacity:.4;
+  cursor:not-allowed;
+}
+
+.quiz-close{
+  border:none;
+  background:#ef4444;
+  color:white;
+  padding:11px 17px;
+  border-radius:10px;
+  cursor:pointer;
+  font-weight:bold;
+}
+
+
+/* =========================================================
+   QUIZ RESULT
+========================================================= */
+
+.quiz-result{
+  text-align:center;
+  padding:30px 10px;
+}
+
+.result-icon{
+  font-size:80px;
+  margin-bottom:15px;
+}
+
+.result-score{
+  font-size:55px;
+  font-weight:900;
+  color:var(--primary);
+  margin:15px 0;
+}
+
+.result-message{
+  font-size:20px;
+  margin-bottom:25px;
+}
+
+.result-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:15px;
+  margin:25px 0;
+}
+
+.result-stat{
+  background:rgba(108,99,255,.07);
+  padding:20px;
+  border-radius:16px;
+}
+
+.result-stat strong{
+  display:block;
+  font-size:25px;
+  color:var(--primary);
+}
+
+.result-stat span{
+  color:var(--muted);
+  font-size:13px;
+}
+
+.review{
+  text-align:left;
+  margin-top:25px;
+}
+
+.review-item{
+  padding:18px;
+  border-radius:15px;
+  margin-bottom:12px;
+  border-left:5px solid;
+}
+
+.review-correct{
+  background:rgba(0,212,168,.1);
+  border-color:var(--green);
+}
+
+.review-wrong{
+  background:rgba(239,68,68,.1);
+  border-color:var(--red);
+}
+
+.review-item p{
+  margin-top:6px;
+  color:var(--muted);
+}
+
+
+/* =========================================================
+   QUIZ SUBJECT SELECTION
+========================================================= */
+
+#quizSelection{
+  display:none;
+  position:fixed;
+  inset:0;
+  z-index:5500;
+  background:rgba(5,8,20,.96);
+  backdrop-filter:blur(12px);
+  overflow-y:auto;
+  padding:25px;
+}
+
+.quiz-selection-box{
+  max-width:1000px;
+  margin:20px auto;
+  background:var(--card);
+  border-radius:28px;
+  padding:30px;
+}
+
+.quiz-selection-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:25px;
+  gap:20px;
+}
+
+.quiz-selection-header h1{
+  color:var(--text);
+}
+
+.quiz-subject-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+
+.quiz-subject-card{
+  background:var(--bg);
+  padding:22px;
+  border-radius:18px;
+  border:1px solid var(--border);
+  cursor:pointer;
+  transition:.3s;
+}
+
+.quiz-subject-card:hover{
+  transform:translateY(-5px);
+  border-color:var(--primary);
+}
+
+.quiz-subject-card .icon{
+  font-size:38px;
+  margin-bottom:12px;
+}
+
+.quiz-subject-card h3{
+  margin-bottom:7px;
+}
+
+.quiz-subject-card p{
+  color:var(--muted);
+  font-size:14px;
+  line-height:1.5;
+}
+
+.quiz-subject-card span{
+  display:inline-block;
+  margin-top:12px;
+  color:var(--primary);
+  font-weight:bold;
+  font-size:13px;
+}
+
+
+/* =========================================================
+   FOOTER
+========================================================= */
+
+footer{
+  margin-top:80px;
+  padding:45px 6%;
+  background:#10152c;
+  color:white;
+  text-align:center;
+}
+
+footer span{
+  color:#00c6ff;
+}
+
+
+/* =========================================================
+   MOBILE
+========================================================= */
+
+@media(max-width:1000px){
+
+  .dashboard{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .subjects{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .task-portal{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+  .quiz-subject-grid{
+    grid-template-columns:repeat(2,1fr);
+  }
+
+}
+
+@media(max-width:650px){
+
+  .navbar{
+    flex-direction:column;
+    gap:15px;
+  }
+
+  .nav-links{
+    flex-wrap:wrap;
+    justify-content:center;
+  }
+
+  .hero{
+    width:94%;
+    padding:35px 25px;
+    text-align:center;
+    flex-direction:column;
+  }
+
+  .hero h1{
+    font-size:34px;
+  }
+
+  .hero-icon{
+    font-size:80px;
+  }
+
+  .container{
+    width:94%;
+  }
+
+  .dashboard,
+  .subjects,
+  .assignments,
+  .task-portal,
+  .quiz-subject-grid{
+    grid-template-columns:1fr;
+  }
+
+  .semester-left{
+    left:-5px;
+  }
+
+  .semester-right{
+    right:-5px;
+  }
+
+  .semester-title{
+    flex-direction:column;
+    align-items:flex-start;
+    gap:10px;
+  }
+
+  .reader-box,
+  .quiz-box,
+  .quiz-selection-box{
+    padding:22px;
+  }
+
+  .reader-top,
+  .quiz-header,
+  .quiz-selection-header{
+    align-items:flex-start;
+    flex-direction:column;
+  }
+
+  .reader-top h1,
+  .quiz-header h1{
+    font-size:24px;
+  }
+
+  .reader-nav,
+  .quiz-navigation{
+    flex-wrap:wrap;
+  }
+
+  .result-stats{
+    grid-template-columns:1fr;
+  }
+
+}
+
+</style>
+</head>
+
+
+<body>
+
+
+<!-- =========================================================
+     NAVBAR
+========================================================= -->
+
+<nav class="navbar">
+
+  <div class="logo">
+    CSE<span>Verse</span>
+  </div>
+
+  <ul class="nav-links">
+
+    <li><a href="#home">Home</a></li>
+    <li><a href="#semesters">Semesters</a></li>
+    <li><a href="#tasks">Tasks</a></li>
+    <li><a href="#timetable">Timetable</a></li>
+
+  </ul>
+
+  <button class="nav-action" id="authNav" onclick="openAuth()">Admin Login</button>
+
+  <button
+    class="theme-btn"
+    onclick="toggleTheme()">
+    🌙
+  </button>
+
+</nav>
+
+
+<!-- =========================================================
+     HERO
+========================================================= -->
+
+<section class="hero" id="home">
+
+  <div class="hero-content">
+
+    <div class="hero-badge">
+      🚀 CSE STUDENT PORTAL
+    </div>
+
+    <h1>
+      Learn. Build.
+      <span>Innovate.</span>
+    </h1>
+
+    <p>
+      Your all-in-one Computer Science &
+      Engineering academic space for
+      subjects, syllabus, timetable,
+      assignments, quizzes and tests.
+    </p>
+
+    <div class="hero-buttons">
+
+      <a
+        href="#semesters"
+        class="btn btn-primary">
+        Explore Semesters →
+      </a>
+
+      <a
+        href="#tasks"
+        class="btn btn-outline">
+        Open Task Portal
+      </a>
+
+    </div>
+
+  </div>
+
+  <div class="hero-icon">
+    💻
+  </div>
+
+</section>
+
+
+<main class="container">
+
+
+<!-- =========================================================
+     DASHBOARD
+========================================================= -->
+
+<div class="section-header">
+
+  <small>
+    Student Dashboard
+  </small>
+
+  <h2>
+    Everything you need 🎯
+  </h2>
+
+</div>
+
+
+<div class="dashboard">
+
+  <div class="dash-card">
+    <div class="dash-icon purple">📚</div>
+    <h3>Semester 1</h3>
+    <p>7 subjects</p>
+  </div>
+
+  <div class="dash-card">
+    <div class="dash-icon blue">📖</div>
+    <h3>Semester 2</h3>
+    <p>7 subjects</p>
+  </div>
+
+  <div class="dash-card">
+    <div class="dash-icon pink">💻</div>
+    <h3>Semester 3</h3>
+    <p>7 subjects</p>
+  </div>
+
+  <div class="dash-card">
+    <div class="dash-icon green">🧠</div>
+    <h3>Quiz & Tests</h3>
+    <p>Practice your knowledge</p>
+  </div>
+
+</div>
+
+
+<!-- =========================================================
+     SEMESTERS
+========================================================= -->
+
+<section id="semesters">
+
+<div class="section-header">
+
+  <small>
+    CSE Academic Program
+  </small>
+
+  <h2>
+    Explore Your Semesters 🎓
+  </h2>
+
+  <p style="color:var(--muted);margin-top:8px">
+    👆 Click any subject to open its detailed
+    30-page study syllabus.
+  </p>
+
+</div>
+
+
+<div class="semester-slider-wrapper">
+
+<button
+  class="semester-btn semester-left"
+  onclick="slideSemester(-1)">
+  ❮
+</button>
+
+
+<div
+  class="semester-slider"
+  id="semesterSlider">
+
+
+<!-- =====================================================
+     SEMESTER 1
+===================================================== -->
+
+<div class="semester">
+
+<div class="semester-title">
+
+<h2>
+Semester 1 📚
+</h2>
+
+<span class="badge">
+7 SUBJECTS
+</span>
+
+</div>
+
+<div
+  class="subjects"
+  id="sem1">
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     SEMESTER 2
+===================================================== -->
+
+<div class="semester">
+
+<div class="semester-title">
+
+<h2>
+Semester 2 📖
+</h2>
+
+<span class="badge">
+7 SUBJECTS
+</span>
+
+</div>
+
+<div
+  class="subjects"
+  id="sem2">
+</div>
+
+</div>
+
+
+<!-- =====================================================
+     SEMESTER 3
+===================================================== -->
+
+<div class="semester">
+
+<div class="semester-title">
+
+<h2>
+Semester 3 💻
+</h2>
+
+<span class="badge">
+7 SUBJECTS
+</span>
+
+</div>
+
+<div
+  class="subjects"
+  id="sem3">
+</div>
+
+</div>
+
+
+</div>
+
+
+<button
+  class="semester-btn semester-right"
+  onclick="slideSemester(1)">
+  ❯
+</button>
+
+</div>
+
+
+<div class="semester-dots">
+
+<span
+  class="dot active"
+  onclick="goToSemester(0)">
+</span>
+
+<span
+  class="dot"
+  onclick="goToSemester(1)">
+</span>
+
+<span
+  class="dot"
+  onclick="goToSemester(2)">
+</span>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     TASK PORTAL
+========================================================= -->
+
+<section id="tasks">
+
+<div class="section-header">
+
+  <small>
+    Student Task Portal
+  </small>
+
+  <h2>
+    Study • Practice • Test 🚀
+  </h2>
+
+  <p style="color:var(--muted);margin-top:8px">
+    Complete your academic tasks and test your knowledge.
+  </p>
+
+</div>
+
+
+<div class="task-portal">
+
+
+<!-- QUIZ -->
+
+<div class="task-card">
+
+  <div class="task-card-icon">
+    🧠
+  </div>
+
+  <h3>
+    Subject Quiz
+  </h3>
+
+  <p>
+    Take an MCQ quiz based on your
+    CSE subjects and instantly check
+    your score.
+  </p>
+
+  <button
+    class="task-btn"
+    onclick="openQuizSelection()">
+
+    Start Quiz →
+
+  </button>
+
+</div>
+
+
+<!-- TEST -->
+
+<div class="task-card">
+
+  <div class="task-card-icon">
+    📝
+  </div>
+
+  <h3>
+    Practice Test
+  </h3>
+
+  <p>
+    Attempt a timed test containing
+    10 questions and evaluate your
+    preparation.
+  </p>
+
+  <button
+    class="task-btn"
+    onclick="openQuizSelection()">
+
+    Start Test →
+
+  </button>
+
+</div>
+
+
+<!-- PERFORMANCE -->
+
+<div class="task-card">
+
+  <div class="task-card-icon">
+    🏆
+  </div>
+
+  <h3>
+    Test Yourself
+  </h3>
+
+  <p>
+    Improve your preparation by
+    repeatedly attempting quizzes
+    and reviewing your mistakes.
+  </p>
+
+  <button
+    class="task-btn"
+    onclick="openQuizSelection()">
+
+    Practice Now →
+
+  </button>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     ASSIGNMENTS
+========================================================= -->
+
+<section>
+
+<div class="section-header">
+
+<small>
+Stay Organized
+</small>
+
+<h2>
+Assignments & Tasks 📝
+</h2>
+
+</div>
+
+
+<div class="assignments">
+
+<div class="assignment">
+
+<div>
+<h3>BPC - Basic Programming with C</h3>
+<p>Practice variables, loops, arrays and functions.</p>
+</div>
+
+<span class="deadline">
+Aug 15
+</span>
+
+</div>
+
+
+<div class="assignment">
+
+<div>
+<h3>APC - Advanced Programming with C</h3>
+<p>Practice pointers, structures and file handling.</p>
+</div>
+
+<span class="deadline">
+Aug 18
+</span>
+
+</div>
+
+
+<div class="assignment">
+
+<div>
+<h3>Software Engineering</h3>
+<p>Prepare SDLC models, requirements and SRS.</p>
+</div>
+
+<span class="deadline">
+Aug 20
+</span>
+
+</div>
+
+
+<div class="assignment">
+
+<div>
+<h3>OPPS with C++</h3>
+<p>Practice classes, objects, inheritance and polymorphism.</p>
+</div>
+
+<span class="deadline">
+Aug 22
+</span>
+
+</div>
+
+
+<div class="assignment">
+
+<div>
+<h3>Mini Project</h3>
+<p>Prepare project idea, design and implementation.</p>
+</div>
+
+<span class="deadline">
+Aug 25
+</span>
+
+</div>
+
+
+<div class="assignment">
+
+<div>
+<h3>Software Quality Assurance</h3>
+<p>Study testing, quality standards and QA techniques.</p>
+</div>
+
+<span class="deadline">
+Aug 28
+</span>
+
+</div>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     TIMETABLE
+========================================================= -->
+
+<section id="timetable">
+
+<div class="section-header">
+
+<small>
+Weekly Schedule
+</small>
+
+<h2>
+Sample CSE Timetable 🗓️
+</h2>
+
+</div>
+
+
+<div class="table-wrapper">
+
+<table>
+
+<tr>
+
+<th>Time</th>
+<th>Monday</th>
+<th>Tuesday</th>
+<th>Wednesday</th>
+<th>Thursday</th>
+<th>Friday</th>
+<th>Saturday</th>
+
+</tr>
+
+
+<tr>
+
+<td>9:00 - 10:00</td>
+
+<td>M1</td>
+<td>BPC</td>
+<td>Chemistry</td>
+<td>OS</td>
+<td>Web Dev</td>
+<td>M2</td>
+
+</tr>
+
+
+<tr>
+
+<td>10:00 - 11:00</td>
+
+<td>FEE</td>
+<td>M1</td>
+<td>BPC</td>
+<td>EVS</td>
+<td>Engineering Physics</td>
+<td>APC</td>
+
+</tr>
+
+
+<tr>
+
+<td>11:00 - 12:00</td>
+
+<td>OS</td>
+<td>Web Dev</td>
+<td>M1</td>
+<td>BPC</td>
+<td>CNC</td>
+<td>Communication Skills</td>
+
+</tr>
+
+
+<tr>
+
+<td>12:00 - 1:00</td>
+
+<td colspan="6">
+🍱 LUNCH BREAK
+</td>
+
+</tr>
+
+
+<tr>
+
+<td>1:00 - 2:00</td>
+
+<td>BPC Lab</td>
+<td>Web Dev Lab</td>
+<td>Physics Lab</td>
+<td>OS Lab</td>
+<td>AWD</td>
+<td>APC</td>
+
+</tr>
+
+
+<tr>
+
+<td>2:00 - 3:00</td>
+
+<td>Data Structures</td>
+<td>DAA</td>
+<td>OPPS with C++</td>
+<td>Automata</td>
+<td>Cyber Security</td>
+<td>Mini Project</td>
+
+</tr>
+
+
+<tr>
+
+<td>3:00 - 4:00</td>
+
+<td>Software Engineering</td>
+<td>Software Quality Assurance</td>
+<td>OPPS with C++ Lab</td>
+<td>Mini Project</td>
+<td>—</td>
+<td>Project Work</td>
+
+</tr>
+
+</table>
+
+</div>
+
+</section>
+
+
+<!-- =========================================================
+     ANNOUNCEMENTS
+========================================================= -->
+
+<section>
+
+<div class="section-header">
+
+<small>
+What's New?
+</small>
+
+<h2>
+Announcements 🔔
+</h2>
+
+</div>
+
+
+<div class="announcement">
+
+<h3>
+📢 Academic Update
+</h3>
+
+<p>
+Click any subject above to open its detailed
+30-page study syllabus.
+</p>
+
+</div>
+
+
+<div class="announcement">
+
+<h3>
+🧠 New Quiz Portal
+</h3>
+
+<p>
+Test yourself with subject-wise MCQ quizzes,
+automatic scoring and detailed answer review.
+</p>
+
+</div>
+
+
+<div class="announcement">
+
+<h3>
+💻 Programming Practice
+</h3>
+
+<p>
+Practice BPC, APC, Data Structures and
+OPPS with C++ regularly.
+</p>
+
+</div>
+
+
+</section>
+
+
+</main>
+
+
+<!-- =========================================================
+     FOOTER
+========================================================= -->
+
+<footer>
+
+<h2>
+CSE<span>Verse</span> 🚀
+</h2>
+
+<p style="margin-top:10px">
+Learn • Code • Build • Innovate
+</p>
+
+<p style="margin-top:20px;color:#8d96ae">
+© 2026 CSEVerse • CSE Student Portal
+</p>
+
+</footer>
+
+<!-- ADMIN-ONLY WORKSPACE: content is rendered only after the server verifies the session role. -->
+<div class="admin-layer" id="adminLayer" aria-hidden="true">
+  <div class="admin-shell">
+    <aside class="admin-sidebar">
+      <div class="admin-brand">CSE<span>verse</span> Admin</div>
+      <nav class="admin-nav">
+        <button data-admin-route="dashboard">Dashboard</button>
+        <button data-admin-route="subjects">Subjects</button>
+        <button data-admin-route="syllabus">Syllabus</button>
+        <button onclick="adminComingSoon()">Resources</button>
+        <button onclick="adminComingSoon()">Users</button>
+        <button onclick="adminComingSoon()">Settings</button>
+        <button onclick="logoutAdmin()">Sign out</button>
+      </nav>
+    </aside>
+    <main class="admin-main" id="adminContent"></main>
+  </div>
+</div>
+
+<div class="dialog-layer" id="dialogLayer" aria-hidden="true"><div class="dialog" id="dialogContent"></div></div>
+<div class="notice" id="notice" role="status"></div>
+
+
+<!-- =========================================================
+     SYLLABUS READER
+========================================================= -->
+
+<div id="reader">
+
+<div class="reader-box">
+
+<div class="reader-top">
+
+<div>
+
+<h1 id="readerTitle">
+Subject
+</h1>
+
+<div
+  class="reader-meta"
+  id="readerMeta">
+</div>
+
+</div>
+
+
+<button
+  class="close-btn"
+  onclick="closeReader()">
+
+✕ Close
+
+</button>
+
+</div>
+
+
+<div
+  class="syllabus-page"
+  id="syllabusPage">
+</div>
+
+
+<div class="reader-nav">
+
+<button
+  id="prevBtn"
+  onclick="changePage(-1)">
+
+← Previous
+
+</button>
+
+
+<span
+  class="page-number"
+  id="pageNumber">
+
+Page 1 / 30
+
+</span>
+
+
+<button
+  id="nextBtn"
+  onclick="changePage(1)">
+
+Next →
+
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+     QUIZ SUBJECT SELECTION
+========================================================= -->
+
+<div id="quizSelection">
+
+<div class="quiz-selection-box">
+
+<div class="quiz-selection-header">
+
+<div>
+
+<h1>
+🧠 Quiz & Test Portal
+</h1>
+
+<p style="color:var(--muted);margin-top:7px">
+Choose a subject to begin your test.
+</p>
+
+</div>
+
+<button
+  class="quiz-close"
+  onclick="closeQuizSelection()">
+
+✕ Close
+
+</button>
+
+</div>
+
+
+<div
+  class="quiz-subject-grid"
+  id="quizSubjectGrid">
+</div>
+
+</div>
+
+</div>
+
+
+<!-- =========================================================
+     QUIZ MODAL
+========================================================= -->
+
+<div id="quizModal">
+
+<div class="quiz-box">
+
+
+<div class="quiz-header">
+
+<div>
+
+<h1 id="quizTitle">
+Subject Quiz
+</h1>
+
+<div
+  class="quiz-meta"
+  id="quizMeta">
+</div>
+
+</div>
+
+
+<div
+  class="quiz-timer"
+  id="quizTimer">
+
+05:00
+
+</div>
+
+</div>
+
+
+<div class="quiz-progress">
+
+<div class="progress-info">
+
+<span id="quizProgressText">
+Question 1 of 10
+</span>
+
+<span id="quizPercent">
+0%
+</span>
+
+</div>
+
+<div class="progress-bar">
+
+<div
+  class="progress-fill"
+  id="progressFill">
+</div>
+
+</div>
+
+</div>
+
+
+<div
+  id="quizContent">
+</div>
+
+
+<div class="quiz-navigation">
+
+<button
+  class="quiz-close"
+  onclick="closeQuiz()">
+
+Exit Quiz
+
+</button>
+
+
+<div style="display:flex;gap:10px">
+
+<button
+  class="quiz-nav-btn"
+  id="quizPrev"
+  onclick="quizPrevious()">
+
+← Previous
+
+</button>
+
+
+<button
+  class="quiz-nav-btn"
+  id="quizNext"
+  onclick="quizNext()">
+
+Next →
+
+</button>
+
+</div>
+
+</div>
+
+
+</div>
+
+</div>
+
+
+<script>
+
+
+/* =========================================================
+   SUBJECT DATABASE
+========================================================= */
+
+const subjects = {
+
+sem1:[
+
+{
+icon:"🧪",
+name:"Chemistry",
+desc:"Engineering chemistry, materials, corrosion and polymers.",
+topics:[
+"Atomic Structure and Chemical Bonding",
+"Engineering Materials",
+"Water Chemistry",
+"Corrosion",
+"Electrochemistry",
+"Polymers",
+"Nanomaterials",
+"Green Chemistry",
+"Fuels",
+"Energy Sources"
+]
+},
+
+{
+icon:"📐",
+name:"Mathematics I (M1)",
+desc:"Calculus, matrices, differential equations and applications.",
+topics:[
+"Limits and Continuity",
+"Differentiation",
+"Partial Differentiation",
+"Applications of Derivatives",
+"Integration",
+"Definite Integrals",
+"Multiple Integrals",
+"Matrix Algebra",
+"Eigenvalues and Eigenvectors",
+"Differential Equations"
+]
+},
+
+{
+icon:"💻",
+name:"Operating Systems (OS)",
+desc:"Processes, threads, scheduling, memory and file systems.",
+topics:[
+"Introduction to Operating Systems",
+"OS Structures",
+"Processes",
+"Process Scheduling",
+"Threads",
+"Synchronization",
+"Deadlocks",
+"Memory Management",
+"Virtual Memory",
+"File Systems"
+]
+},
+
+{
+icon:"⚡",
+name:"Fundamentals of Electrical Engineering (FEE)",
+desc:"DC/AC circuits, electrical machines and measurements.",
+topics:[
+"Basic Electrical Concepts",
+"DC Circuits",
+"Network Theorems",
+"AC Circuits",
+"Three Phase Systems",
+"Transformers",
+"DC Machines",
+"AC Machines",
+"Electrical Measurements",
+"Electrical Safety"
+]
+},
+
+{
+icon:"👨‍💻",
+name:"Basic Programming with C (BPC)",
+desc:"C programming fundamentals and problem solving.",
+topics:[
+"Introduction to C",
+"Variables and Data Types",
+"Operators",
+"Input and Output",
+"Decision Making",
+"Loops",
+"Functions",
+"Arrays",
+"Strings",
+"Pointers",
+"Structures",
+"Unions",
+"File Handling",
+"Dynamic Memory"
+]
+},
+
+{
+icon:"🌐",
+name:"Web Development",
+desc:"HTML, CSS, JavaScript and responsive websites.",
+topics:[
+"Internet Fundamentals",
+"HTML Basics",
+"HTML Elements",
+"Forms",
+"Tables",
+"CSS Fundamentals",
+"CSS Selectors",
+"Box Model",
+"Flexbox",
+"Responsive Design",
+"JavaScript Basics",
+"DOM",
+"Events",
+"Web Forms"
+]
+},
+
+{
+icon:"🌱",
+name:"Environmental Studies (EVS)",
+desc:"Environment, ecosystems, pollution and sustainability.",
+topics:[
+"Introduction to Environment",
+"Ecosystems",
+"Natural Resources",
+"Biodiversity",
+"Air Pollution",
+"Water Pollution",
+"Soil Pollution",
+"Noise Pollution",
+"Climate Change",
+"Waste Management",
+"Sustainable Development"
+]
+}
+
+],
+
+
+sem2:[
+
+{
+icon:"📐",
+name:"Mathematics II (M2)",
+desc:"Advanced engineering mathematics and applications.",
+topics:[
+"Fourier Series",
+"Fourier Transform",
+"Laplace Transform",
+"Inverse Laplace Transform",
+"Partial Differential Equations",
+"Complex Variables",
+"Vector Calculus",
+"Probability",
+"Statistics",
+"Numerical Methods"
+]
+},
+
+{
+icon:"🔬",
+name:"Engineering Physics",
+desc:"Optics, quantum physics, semiconductors and modern physics.",
+topics:[
+"Wave Optics",
+"Interference",
+"Diffraction",
+"Polarization",
+"Quantum Mechanics",
+"Wave Particle Duality",
+"Semiconductor Physics",
+"Lasers",
+"Fiber Optics",
+"Nanotechnology",
+"Modern Physics",
+"Engineering Applications"
+]
+},
+
+{
+icon:"👨‍💻",
+name:"Advanced Programming with C (APC)",
+desc:"Advanced C programming concepts.",
+topics:[
+"Advanced Functions",
+"Pointers",
+"Pointer Arithmetic",
+"Arrays and Pointers",
+"Structures",
+"Unions",
+"Enumerations",
+"Dynamic Memory Allocation",
+"Linked Structures",
+"File Handling",
+"Command Line Arguments",
+"Preprocessor",
+"Advanced Problem Solving"
+]
+},
+
+{
+icon:"🌐",
+name:"Computer Network Communication (CNC)",
+desc:"Networks, protocols and communication systems.",
+topics:[
+"Introduction to Networks",
+"Network Topologies",
+"OSI Model",
+"TCP/IP Model",
+"Physical Layer",
+"Data Link Layer",
+"Error Detection",
+"MAC Protocols",
+"IP Addressing",
+"Routing",
+"Transport Layer",
+"TCP and UDP",
+"Application Layer",
+"Network Security"
+]
+},
+
+{
+icon:"🗣️",
+name:"Communication Skills (CS)",
+desc:"Communication, presentations, writing and professional skills.",
+topics:[
+"Communication Process",
+"Verbal Communication",
+"Non-Verbal Communication",
+"Listening Skills",
+"Reading Skills",
+"Technical Writing",
+"Report Writing",
+"Email Writing",
+"Presentation Skills",
+"Group Discussion",
+"Interview Skills",
+"Professional Ethics"
+]
+},
+
+{
+icon:"🚀",
+name:"Advanced Web Development (AWD)",
+desc:"Advanced web technologies and application development.",
+topics:[
+"Advanced HTML",
+"Advanced CSS",
+"JavaScript ES6",
+"DOM Manipulation",
+"Events",
+"Form Validation",
+"JSON",
+"APIs",
+"Asynchronous JavaScript",
+"Fetch",
+"Responsive Applications",
+"Web Security",
+"Web Storage",
+"Deployment"
+]
+},
+
+{
+icon:"⚙️",
+name:"Software Engineering",
+desc:"Software development, requirements, design, testing and maintenance.",
+topics:[
+"Introduction to Software Engineering",
+"Software Crisis",
+"Software Process",
+"SDLC",
+"Waterfall Model",
+"Prototype Model",
+"Spiral Model",
+"Agile Development",
+"Requirements Engineering",
+"Functional Requirements",
+"Non Functional Requirements",
+"SRS",
+"Software Design",
+"UML",
+"Testing",
+"Maintenance",
+"Project Management",
+"Software Metrics"
+]
+}
+
+],
+
+
+sem3:[
+
+{
+icon:"🌳",
+name:"Data Structures",
+desc:"Arrays, linked lists, stacks, queues, trees, graphs and hashing.",
+topics:[
+"Introduction to Data Structures",
+"Algorithm Analysis",
+"Arrays",
+"Linked Lists",
+"Singly Linked List",
+"Doubly Linked List",
+"Stacks",
+"Queues",
+"Circular Queue",
+"Priority Queue",
+"Trees",
+"Binary Trees",
+"Binary Search Trees",
+"AVL Trees",
+"Heaps",
+"Graphs",
+"Graph Traversal",
+"Hashing",
+"Searching",
+"Sorting"
+]
+},
+
+{
+icon:"🧠",
+name:"Design and Analysis of Algorithms",
+desc:"Algorithm design, complexity, searching, sorting and optimization.",
+topics:[
+"Algorithm Fundamentals",
+"Time Complexity",
+"Space Complexity",
+"Asymptotic Notations",
+"Divide and Conquer",
+"Binary Search",
+"Merge Sort",
+"Quick Sort",
+"Greedy Algorithms",
+"Dynamic Programming",
+"Backtracking",
+"Branch and Bound",
+"Graph Algorithms",
+"Minimum Spanning Tree",
+"Shortest Path",
+"NP Problems"
+]
+},
+
+{
+icon:"💻",
+name:"OPPS with C++",
+desc:"Object-oriented programming using C++.",
+topics:[
+"Introduction to OOP",
+"C++ Basics",
+"Classes",
+"Objects",
+"Constructors",
+"Destructors",
+"Encapsulation",
+"Data Abstraction",
+"Functions",
+"Function Overloading",
+"Operator Overloading",
+"Inheritance",
+"Multiple Inheritance",
+"Polymorphism",
+"Virtual Functions",
+"Abstract Classes",
+"Templates",
+"Exception Handling",
+"File Handling",
+"STL"
+]
+},
+
+{
+icon:"🤖",
+name:"Automata Theory",
+desc:"Finite automata, regular languages, grammars and Turing machines.",
+topics:[
+"Introduction to Automata",
+"Finite Automata",
+"DFA",
+"NFA",
+"NFA to DFA",
+"Regular Expressions",
+"Regular Languages",
+"Pumping Lemma",
+"Context Free Grammar",
+"Parse Trees",
+"Pushdown Automata",
+"Context Free Languages",
+"Turing Machines",
+"Decidability",
+"Computability"
+]
+},
+
+{
+icon:"🔐",
+name:"Cyber Security",
+desc:"Cyber threats, cryptography, authentication and protection.",
+topics:[
+"Introduction to Cyber Security",
+"Security Principles",
+"Cyber Threats",
+"Malware",
+"Phishing",
+"Social Engineering",
+"Cryptography",
+"Symmetric Encryption",
+"Asymmetric Encryption",
+"Hashing",
+"Authentication",
+"Access Control",
+"Network Security",
+"Web Security",
+"Cyber Laws",
+"Digital Forensics"
+]
+},
+
+{
+icon:"🚀",
+name:"Mini Project",
+desc:"Practical software project development.",
+topics:[
+"Problem Identification",
+"Problem Statement",
+"Literature Survey",
+"Existing System",
+"Proposed System",
+"Feasibility Study",
+"Requirement Gathering",
+"Functional Requirements",
+"Non Functional Requirements",
+"SRS",
+"System Design",
+"UML",
+"Database Design",
+"UI Design",
+"Implementation",
+"Testing",
+"Debugging",
+"Documentation",
+"Presentation",
+"Project Demonstration"
+]
+},
+
+{
+icon:"🛡️",
+name:"Software Quality Assurance",
+desc:"Software quality, testing, verification, validation and QA.",
+topics:[
+"Introduction to Software Quality",
+"Quality Concepts",
+"Software Quality Assurance",
+"Quality Planning",
+"Quality Control",
+"Quality Management",
+"Software Testing Fundamentals",
+"Verification",
+"Validation",
+"Test Planning",
+"Test Cases",
+"Test Data",
+"Black Box Testing",
+"White Box Testing",
+"Unit Testing",
+"Integration Testing",
+"System Testing",
+"Acceptance Testing",
+"Automation Testing",
+"Quality Standards",
+"Software Metrics",
+"Defect Management",
+"Continuous Improvement"
+]
+}
+
+]
+
+};
+
+
+/* =========================================================
+   QUIZ DATABASE
+========================================================= */
+
+const quizQuestions = {
+
+"Basic Programming with C (BPC)":[
+
+{
+q:"Which function is the starting point of a C program?",
+options:["start()","main()","begin()","program()"],
+answer:1
+},
+
+{
+q:"Which data type is used to store a single character in C?",
+options:["string","char","character","text"],
+answer:1
+},
+
+{
+q:"Which symbol is used to terminate a statement in C?",
+options:[".",";",":",","],
+answer:1
+},
+
+{
+q:"Which loop executes its body at least once?",
+options:["for","while","do-while","nested loop"],
+answer:2
+},
+
+{
+q:"Which operator is used to obtain the address of a variable?",
+options:["*","&","#","@"],
+answer:1
+},
+
+{
+q:"Which of the following is used to declare a pointer?",
+options:["&","*","%","$"],
+answer:1
+},
+
+{
+q:"Which header file is commonly used for printf()?",
+options:["string.h","math.h","stdio.h","stdlib.h"],
+answer:2
+},
+
+{
+q:"Array indexing in C starts from:",
+options:["0","1","-1","2"],
+answer:0
+},
+
+{
+q:"Which keyword is used to define a structure?",
+options:["class","struct","structure","record"],
+answer:1
+},
+
+{
+q:"Which function is commonly used to allocate dynamic memory?",
+options:["alloc()","malloc()","memory()","new()"],
+answer:1
+}
+
+],
+
+
+"Advanced Programming with C (APC)":[
+
+{
+q:"A pointer stores:",
+options:[
+"A value only",
+"Address of a variable",
+"Data type",
+"Function name only"
+],
+answer:1
+},
+
+{
+q:"Which operator dereferences a pointer?",
+options:["&","*","#","%"],
+answer:1
+},
+
+{
+q:"malloc() is declared in:",
+options:["stdio.h","stdlib.h","string.h","math.h"],
+answer:1
+},
+
+{
+q:"Which keyword is used for a constant variable?",
+options:["constant","const","fixed","immutable"],
+answer:1
+},
+
+{
+q:"A structure can contain:",
+options:[
+"Only integers",
+"Only characters",
+"Different data types",
+"Only arrays"
+],
+answer:2
+},
+
+{
+q:"Which function releases dynamically allocated memory?",
+options:["delete()","remove()","free()","release()"],
+answer:2
+},
+
+{
+q:"What does sizeof return?",
+options:[
+"Memory size",
+"Variable address",
+"Data value",
+"Pointer value"
+],
+answer:0
+},
+
+{
+q:"Which preprocessor directive includes a header file?",
+options:["#define","#include","#header","#import"],
+answer:1
+},
+
+{
+q:"A union differs from a structure because:",
+options:[
+"Members share memory",
+"It cannot contain integers",
+"It cannot contain functions",
+"It has no members"
+],
+answer:0
+},
+
+{
+q:"Command-line arguments are received by:",
+options:[
+"main()",
+"printf()",
+"scanf()",
+"start()"
+],
+answer:0
+}
+
+],
+
+
+"Operating Systems (OS)":[
+
+{
+q:"What is the main purpose of an operating system?",
+options:[
+"Play games",
+"Manage computer resources",
+"Create websites",
+"Compile only C programs"
+],
+answer:1
+},
+
+{
+q:"A process is:",
+options:[
+"A program in execution",
+"A file",
+"A compiler",
+"A hardware device"
+],
+answer:0
+},
+
+{
+q:"Which scheduling algorithm uses a time quantum?",
+options:[
+"FCFS",
+"Round Robin",
+"FIFO",
+"SJF"
+],
+answer:1
+},
+
+{
+q:"Deadlock occurs when processes:",
+options:[
+"Finish execution",
+"Wait indefinitely for resources",
+"Use no memory",
+"Execute sequentially"
+],
+answer:1
+},
+
+{
+q:"Virtual memory uses:",
+options:[
+"Only CPU",
+"Disk space as an extension of memory",
+"Only ROM",
+"Only cache"
+],
+answer:1
+},
+
+{
+q:"Which is a process synchronization mechanism?",
+options:[
+"Semaphore",
+"Compiler",
+"Browser",
+"Keyboard"
+],
+answer:0
+},
+
+{
+q:"Which memory allocation technique divides memory into fixed-size blocks?",
+options:[
+"Paging",
+"Parsing",
+"Sorting",
+"Routing"
+],
+answer:0
+},
+
+{
+q:"A thread is:",
+options:[
+"A lightweight unit of execution",
+"A hard disk",
+"A compiler",
+"A file"
+],
+answer:0
+},
+
+{
+q:"Which is NOT a process state?",
+options:[
+"Ready",
+"Running",
+"Waiting",
+"Compiling"
+],
+answer:3
+},
+
+{
+q:"The kernel is:",
+options:[
+"Core of the operating system",
+"A text editor",
+"A browser",
+"A database"
+],
+answer:0
+}
+
+],
+
+
+"OPPS with C++":[
+
+{
+q:"Which concept combines data and functions?",
+options:[
+"Encapsulation",
+"Inheritance",
+"Recursion",
+"Compilation"
+],
+answer:0
+},
+
+{
+q:"A class is:",
+options:[
+"An object",
+"A blueprint for objects",
+"A function",
+"A variable"
+],
+answer:1
+},
+
+{
+q:"Which function is automatically called when an object is created?",
+options:[
+"Destructor",
+"Constructor",
+"Main",
+"Friend"
+],
+answer:1
+},
+
+{
+q:"Which symbol is used for inheritance in C++?",
+options:[
+"->",":","&","@"
+],
+answer:1
+},
+
+{
+q:"Runtime polymorphism is commonly achieved using:",
+options:[
+"Virtual functions",
+"Variables",
+"Loops",
+"Arrays"
+],
+answer:0
+},
+
+{
+q:"Which feature allows the same function name with different parameters?",
+options:[
+"Function overloading",
+"Inheritance",
+"Abstraction",
+"Encapsulation"
+],
+answer:0
+},
+
+{
+q:"Which keyword is used to create an object dynamically?",
+options:[
+"malloc",
+"new",
+"create",
+"object"
+],
+answer:1
+},
+
+{
+q:"Which access specifier allows access only within the class?",
+options:[
+"public",
+"private",
+"global",
+"protected-only"
+],
+answer:1
+},
+
+{
+q:"Which concept hides implementation details?",
+options:[
+"Abstraction",
+"Looping",
+"Sorting",
+"Recursion"
+],
+answer:0
+},
+
+{
+q:"STL stands for:",
+options:[
+"Standard Template Library",
+"System Type Language",
+"Standard Text Logic",
+"Simple Template Language"
+],
+answer:0
+}
+
+],
+
+
+"Data Structures":[
+
+{
+q:"Which data structure follows LIFO?",
+options:[
+"Queue",
+"Stack",
+"Tree",
+"Graph"
+],
+answer:0
+},
+
+{
+q:"Which data structure follows FIFO?",
+options:[
+"Stack",
+"Queue",
+"Tree",
+"Heap"
+],
+answer:1
+},
+
+{
+q:"Binary search requires the data to be:",
+options:[
+"Random",
+"Sorted",
+"Unsorted",
+"Duplicated"
+],
+answer:1
+},
+
+{
+q:"A node in a linked list contains:",
+options:[
+"Only data",
+"Data and link",
+"Only link",
+"Only address"
+],
+answer:1
+},
+
+{
+q:"Which traversal uses Root-Left-Right?",
+options:[
+"Inorder",
+"Preorder",
+"Postorder",
+"Level order"
+],
+answer:1
+},
+
+{
+q:"Which traversal uses Left-Root-Right?",
+options:[
+"Inorder",
+"Preorder",
+"Postorder",
+"BFS"
+],
+answer:0
+},
+
+{
+q:"BFS commonly uses:",
+options:[
+"Stack",
+"Queue",
+"Tree only",
+"Heap"
+],
+answer:1
+},
+
+{
+q:"DFS commonly uses:",
+options:[
+"Queue",
+"Stack",
+"Array only",
+"Hash table"
+],
+answer:1
+},
+
+{
+q:"A tree with no more than two children per node is:",
+options:[
+"Binary tree",
+"AVL only",
+"Graph",
+"Heap only"
+],
+answer:0
+},
+
+{
+q:"Hashing is mainly used for:",
+options:[
+"Fast searching",
+"Drawing",
+"Compilation",
+"Printing"
+],
+answer:0
+}
+
+],
+
+
+"Software Engineering":[
+
+{
+q:"SDLC stands for:",
+options:[
+"Software Development Life Cycle",
+"System Data Life Cycle",
+"Software Design Logic Control",
+"System Development Logic"
+],
+answer:0
+},
+
+{
+q:"Which model follows sequential phases?",
+options:[
+"Waterfall",
+"Agile",
+"Spiral",
+"Prototype"
+],
+answer:0
+},
+
+{
+q:"SRS stands for:",
+options:[
+"Software Requirement Specification",
+"System Resource Software",
+"Software Runtime System",
+"System Requirement Structure"
+],
+answer:0
+},
+
+{
+q:"Which requirement describes what the system should do?",
+options:[
+"Functional requirement",
+"Physical requirement",
+"Hardware requirement",
+"Network requirement"
+],
+answer:0
+},
+
+{
+q:"Agile development focuses on:",
+options:[
+"Continuous adaptation",
+"No customer feedback",
+"Only documentation",
+"One final release"
+],
+answer:0
+},
+
+{
+q:"UML is used for:",
+options:[
+"Software modeling",
+"Typing code",
+"Hardware repair",
+"Database backup"
+],
+answer:0
+},
+
+{
+q:"Testing is performed to:",
+options:[
+"Find defects",
+"Increase electricity",
+"Create hardware",
+"Replace requirements"
+],
+answer:0
+},
+
+{
+q:"SRS is mainly prepared during:",
+options:[
+"Requirements engineering",
+"Maintenance",
+"Coding only",
+"Deployment"
+],
+answer:0
+},
+
+{
+q:"The spiral model emphasizes:",
+options:[
+"Risk analysis",
+"No testing",
+"No planning",
+"Only coding"
+],
+answer:0
+},
+
+{
+q:"Software maintenance happens:",
+options:[
+"After deployment",
+"Before requirements",
+"Before design only",
+"Before coding"
+],
+answer:0
+}
+
+],
+
+
+"Cyber Security":[
+
+{
+q:"Phishing is generally used to:",
+options:[
+"Steal sensitive information",
+"Improve network speed",
+"Repair computers",
+"Compress files"
+],
+answer:0
+},
+
+{
+q:"A firewall is used to:",
+options:[
+"Control network traffic",
+"Create documents",
+"Compile code",
+"Store photos"
+],
+answer:0
+},
+
+{
+q:"Which technique converts data into an unreadable form?",
+options:[
+"Encryption",
+"Sorting",
+"Compilation",
+"Routing"
+],
+answer:0
+},
+
+{
+q:"A strong password should generally be:",
+options:[
+"Short and simple",
+"Unique and complex",
+"Your name",
+"123456"
+],
+answer:1
+},
+
+{
+q:"Malware means:",
+options:[
+"Malicious software",
+"Mail software",
+"Management software",
+"Memory software"
+],
+answer:0
+},
+
+{
+q:"Two-factor authentication provides:",
+options:[
+"An additional verification layer",
+"Less security",
+"Faster CPU",
+"More storage"
+],
+answer:0
+},
+
+{
+q:"A digital signature helps provide:",
+options:[
+"Authentication and integrity",
+"More RAM",
+"Faster internet",
+"File compression"
+],
+answer:0
+},
+
+{
+q:"Which is an example of social engineering?",
+options:[
+"Phishing",
+"Sorting",
+"Compiling",
+"Indexing"
+],
+answer:0
+},
+
+{
+q:"Hashing is generally:",
+options:[
+"One-way transformation",
+"Always reversible",
+"Video compression",
+"Network routing"
+],
+answer:0
+},
+
+{
+q:"HTTPS primarily helps protect:",
+options:[
+"Web communication",
+"CPU temperature",
+"Hard disk speed",
+"Keyboard input"
+],
+answer:0
+}
+
+],
+
+
+"Automata Theory":[
+
+{
+q:"DFA stands for:",
+options:[
+"Deterministic Finite Automaton",
+"Data Flow Algorithm",
+"Digital Function Automaton",
+"Dynamic Finite Algorithm"
+],
+answer:0
+},
+
+{
+q:"An NFA can have:",
+options:[
+"Multiple possible transitions",
+"No states",
+"Only one state",
+"No final state"
+],
+answer:0
+},
+
+{
+q:"Regular expressions describe:",
+options:[
+"Regular languages",
+"Only databases",
+"Hardware",
+"Operating systems"
+],
+answer:0
+},
+
+{
+q:"A DFA has:",
+options:[
+"Exactly one transition for each symbol from a state",
+"Multiple mandatory transitions",
+"No transitions",
+"No states"
+],
+answer:0
+},
+
+{
+q:"CFG stands for:",
+options:[
+"Context Free Grammar",
+"Computer Flow Graph",
+"Code Function Grammar",
+"Context File Graph"
+],
+answer:0
+},
+
+{
+q:"PDA stands for:",
+options:[
+"Pushdown Automaton",
+"Program Data Algorithm",
+"Parallel Data Array",
+"Process Design Automaton"
+],
+answer:0
+},
+
+{
+q:"Turing machine is associated with:",
+options:[
+"Computability",
+"Web design",
+"Database normalization",
+"Electrical circuits"
+],
+answer:0
+},
+
+{
+q:"The pumping lemma is commonly used for:",
+options:[
+"Proving properties of languages",
+"Compiling programs",
+"Designing hardware",
+"Sorting arrays"
+],
+answer:0
+},
+
+{
+q:"A finite automaton has:",
+options:[
+"Finite number of states",
+"Infinite mandatory states",
+"No states",
+"Only one state"
+],
+answer:0
+},
+
+{
+q:"A language accepted by a finite automaton is:",
+options:[
+"Regular",
+"Always context-sensitive",
+"Always undecidable",
+"Only machine language"
+],
+answer:0
+}
+
+]
+
+};
+
+
+/* =========================================================
+   CREATE SUBJECT CARDS
+========================================================= */
+
+function createSubjects(){
+
+  Object.keys(subjects).forEach(semester=>{
+
+    const container =
+      document.getElementById(semester);
+
+    subjects[semester].forEach((subject,index)=>{
+
+      const card =
+        document.createElement("div");
+
+      card.className="subject";
+
+      card.onclick=()=>{
+        openReader(
+          subject,
+          semester,
+          index
+        );
+      };
+
+      card.innerHTML=`
+
+        <div class="subject-icon">
+          ${subject.icon}
+        </div>
+
+        <h3>
+          ${subject.name}
+        </h3>
+
+        <p>
+          ${subject.desc}
+        </p>
+
+        <span class="click-text">
+          📖 Open 30-Page Syllabus →
+        </span>
+
+      `;
+
+      container.appendChild(card);
+
+    });
+
+  });
+
+}
+
+
+/* =========================================================
+   30 PAGE SYLLABUS GENERATOR
+========================================================= */
+
+let currentSubject=null;
+let currentPage=0;
+
+
+function generatePages(subject){
+
+  const pages=[];
+
+  const topics=subject.topics;
+
+  for(let i=0;i<30;i++){
+
+    const topic=
+      topics[i % topics.length];
+
+    pages.push({
+
+      title:topic,
+
+      content:`
+
+        <span class="page-topic">
+          UNIT ${Math.floor(i/5)+1}
+        </span>
+
+        <h2>
+          ${topic}
+        </h2>
+
+        <h3>
+          📘 Overview
+        </h3>
+
+        <p>
+          This page introduces the important concepts
+          related to <strong>${topic}</strong>.
+          Students should understand the fundamental
+          definitions, principles, terminology and
+          practical applications of this topic.
+        </p>
+
+        <h3>
+          🎯 Learning Objectives
+        </h3>
+
+        <ul>
+
+          <li>
+            Understand the basic concepts of
+            ${topic}.
+          </li>
+
+          <li>
+            Identify important terminology
+            and principles.
+          </li>
+
+          <li>
+            Understand practical applications.
+          </li>
+
+          <li>
+            Apply the concept to engineering
+            problems.
+          </li>
+
+        </ul>
+
+        <h3>
+          💡 Important Points
+        </h3>
+
+        <p>
+          While studying ${topic}, focus on
+          definitions, diagrams, algorithms,
+          examples, advantages, limitations
+          and real-world applications.
+        </p>
+
+        <h3>
+          🧪 Practical / Example
+        </h3>
+
+        <p>
+          Students should prepare examples related
+          to ${topic} and practice explaining the
+          concept in their own words.
+        </p>
+
+        <h3>
+          📝 Examination Preparation
+        </h3>
+
+        <ul>
+
+          <li>Learn important definitions.</li>
+          <li>Practice short-answer questions.</li>
+          <li>Prepare long-answer explanations.</li>
+          <li>Practice diagrams where applicable.</li>
+          <li>Revise important keywords.</li>
+
+        </ul>
+
+      `
+
+    });
+
+  }
+
+  return pages;
+
+}
+
+
+/* =========================================================
+   OPEN READER
+========================================================= */
+
+function openReader(subject,semester,index){
+
+  currentSubject=subject;
+  currentPage=0;
+
+  const reader=
+    document.getElementById("reader");
+
+  reader.style.display="block";
+
+  document.body.style.overflow="hidden";
+
+  document.getElementById(
+    "readerTitle"
+  ).textContent=
+    subject.icon+" "+subject.name;
+
+  document.getElementById(
+    "readerMeta"
+  ).textContent=
+    "30-page syllabus • Use Previous / Next to study";
+
+  renderPage();
+
+}
+
+
+/* =========================================================
+   RENDER SYLLABUS PAGE
+========================================================= */
+
+function renderPage(){
+
+  const pages=
+    generatePages(currentSubject);
+
+  const page=
+    pages[currentPage];
+
+  document.getElementById(
+    "syllabusPage"
+  ).innerHTML=
+    page.content;
+
+  document.getElementById(
+    "pageNumber"
+  ).textContent=
+    `Page ${currentPage+1} / 30`;
+
+  document.getElementById(
+    "prevBtn"
+  ).disabled=
+    currentPage===0;
+
+  document.getElementById(
+    "nextBtn"
+  ).disabled=
+    currentPage===29;
+
+}
+
+
+/* =========================================================
+   SYLLABUS NAVIGATION
+========================================================= */
+
+function changePage(direction){
+
+  if(!currentSubject)
+    return;
+
+  currentPage+=direction;
+
+  if(currentPage<0)
+    currentPage=0;
+
+  if(currentPage>29)
+    currentPage=29;
+
+  renderPage();
+
+  document.getElementById(
+    "reader"
+  ).scrollTop=0;
+
+}
+
+
+/* =========================================================
+   CLOSE READER
+========================================================= */
+
+function closeReader(){
+
+  document.getElementById(
+    "reader"
+  ).style.display="none";
+
+  document.body.style.overflow="auto";
+
+  currentSubject=null;
+
+}
+
+
+/* =========================================================
+   QUIZ VARIABLES
+========================================================= */
+
+let currentQuizSubject=null;
+let currentQuizQuestions=[];
+let currentQuizQuestion=0;
+let quizAnswers=[];
+let quizTimer=null;
+let quizTimeLeft=300;
+
+
+/* =========================================================
+   CREATE QUIZ SUBJECT CARDS
+========================================================= */
+
+function openQuizSelection(){
+
+  const grid=
+    document.getElementById("quizSubjectGrid");
+
+  grid.innerHTML="";
+
+  Object.keys(subjects).forEach(semester=>{
+
+    subjects[semester].forEach(subject=>{
+
+      const card=
+        document.createElement("div");
+
+      card.className="quiz-subject-card";
+
+      const hasQuiz=
+        quizQuestions[subject.name];
+
+      card.innerHTML=`
+
+        <div class="icon">
+          ${subject.icon}
+        </div>
+
+        <h3>
+          ${subject.name}
+        </h3>
+
+        <p>
+          ${hasQuiz
+            ? "10 MCQ questions • 5 minute test"
+            : "Quiz coming soon for this subject."}
+        </p>
+
+        <span>
+          ${hasQuiz
+            ? "Start Test →"
+            : "Coming Soon"}
+        </span>
+
+      `;
+
+      if(hasQuiz){
+
+        card.onclick=()=>{
+          startQuiz(subject.name);
+        };
+
+      }
+
+      grid.appendChild(card);
+
+    });
+
+  });
+
+  document.getElementById(
+    "quizSelection"
+  ).style.display="block";
+
+  document.body.style.overflow="hidden";
+
+}
+
+
+/* =========================================================
+   CLOSE QUIZ SELECTION
+========================================================= */
+
+function closeQuizSelection(){
+
+  document.getElementById(
+    "quizSelection"
+  ).style.display="none";
+
+  document.body.style.overflow="auto";
+
+}
+
+
+/* =========================================================
+   START QUIZ
+========================================================= */
+
+function startQuiz(subjectName){
+
+  currentQuizSubject=subjectName;
+
+  currentQuizQuestions=
+    quizQuestions[subjectName];
+
+  currentQuizQuestion=0;
+
+  quizAnswers=
+    new Array(currentQuizQuestions.length)
+    .fill(null);
+
+  quizTimeLeft=300;
+
+  closeQuizSelection();
+
+  document.getElementById(
+    "quizModal"
+  ).style.display="block";
+
+  document.body.style.overflow="hidden";
+
+  document.getElementById(
+    "quizTitle"
+  ).textContent=
+    "🧠 "+subjectName+" Quiz";
+
+  document.getElementById(
+    "quizMeta"
+  ).textContent=
+    "10 MCQs • 5 minutes • 1 mark each";
+
+  startQuizTimer();
+
+  renderQuizQuestion();
+
+}
+
+
+/* =========================================================
+   QUIZ TIMER
+========================================================= */
+
+function startQuizTimer(){
+
+  clearInterval(quizTimer);
+
+  updateTimer();
+
+  quizTimer=
+    setInterval(()=>{
+
+      quizTimeLeft--;
+
+      updateTimer();
+
+      if(quizTimeLeft<=0){
+
+        clearInterval(quizTimer);
+
+        finishQuiz(true);
+
+      }
+
+    },1000);
+
+}
+
+
+/* =========================================================
+   UPDATE TIMER
+========================================================= */
+
+function updateTimer(){
+
+  const minutes=
+    Math.floor(quizTimeLeft/60);
+
+  const seconds=
+    quizTimeLeft%60;
+
+  document.getElementById(
+    "quizTimer"
+  ).textContent=
+    `${String(minutes).padStart(2,"0")}:${String(seconds).padStart(2,"0")}`;
+
+}
+
+
+/* =========================================================
+   RENDER QUIZ QUESTION
+========================================================= */
+
+function renderQuizQuestion(){
+
+  const question=
+    currentQuizQuestions[currentQuizQuestion];
+
+  const total=
+    currentQuizQuestions.length;
+
+  const percent=
+    ((currentQuizQuestion)/total)*100;
+
+  document.getElementById(
+    "progressFill"
+  ).style.width=
+    percent+"%";
+
+  document.getElementById(
+    "quizProgressText"
+  ).textContent=
+    `Question ${currentQuizQuestion+1} of ${total}`;
+
+  document.getElementById(
+    "quizPercent"
+  ).textContent=
+    Math.round(percent)+"%";
+
+
+  let optionsHTML="";
+
+  question.options.forEach(
+    (option,index)=>{
+
+      const selected=
+        quizAnswers[currentQuizQuestion]===index;
+
+      optionsHTML+=`
+
+        <label
+          class="option ${selected ? "selected":""}"
+          onclick="selectAnswer(${index})">
+
+          <input
+            type="radio"
+            name="quizOption"
+            ${selected ? "checked":""}
+          >
+
+          <span>
+            ${option}
+          </span>
+
+        </label>
+
+      `;
+
+    }
+  );
+
+
+  document.getElementById(
+    "quizContent"
+  ).innerHTML=`
+
+    <div class="question-card">
+
+      <span class="question-number">
+        QUESTION ${currentQuizQuestion+1}
+      </span>
+
+      <h2>
+        ${question.q}
+      </h2>
+
+      <div class="options">
+        ${optionsHTML}
+      </div>
+
+    </div>
+
+  `;
+
+
+  document.getElementById(
+    "quizPrev"
+  ).disabled=
+    currentQuizQuestion===0;
+
+
+  document.getElementById(
+    "quizNext"
+  ).textContent=
+    currentQuizQuestion===total-1
+    ? "Submit Test ✓"
+    : "Next →";
+
+}
+
+
+/* =========================================================
+   SELECT ANSWER
+========================================================= */
+
+function selectAnswer(index){
+
+  quizAnswers[currentQuizQuestion]=index;
+
+  renderQuizQuestion();
+
+}
+
+
+/* =========================================================
+   NEXT QUESTION
+========================================================= */
+
+function quizNext(){
+
+  if(
+    quizAnswers[currentQuizQuestion]===null
+  ){
+
+    alert("Please select an answer first.");
+
+    return;
+
+  }
+
+  if(
+    currentQuizQuestion===
+    currentQuizQuestions.length-1
+  ){
+
+    finishQuiz(false);
+
+    return;
+
+  }
+
+  currentQuizQuestion++;
+
+  renderQuizQuestion();
+
+}
+
+
+/* =========================================================
+   PREVIOUS QUESTION
+========================================================= */
+
+function quizPrevious(){
+
+  if(currentQuizQuestion>0){
+
+    currentQuizQuestion--;
+
+    renderQuizQuestion();
+
+  }
+
+}
+
+
+/* =========================================================
+   FINISH QUIZ
+========================================================= */
+
+function finishQuiz(timeUp=false){
+
+  clearInterval(quizTimer);
+
+  let score=0;
+
+  currentQuizQuestions.forEach(
+    (question,index)=>{
+
+      if(
+        quizAnswers[index]===
+        question.answer
+      ){
+
+        score++;
+
+      }
+
+    }
+  );
+
+
+  showQuizResult(score,timeUp);
+
+}
+
+
+/* =========================================================
+   QUIZ RESULT
+========================================================= */
+
+function showQuizResult(score,timeUp){
+
+  const total=
+    currentQuizQuestions.length;
+
+  const percentage=
+    Math.round((score/total)*100);
+
+  let icon="📚";
+  let message="Keep practicing!";
+
+  if(percentage>=90){
+
+    icon="🏆";
+    message="Excellent! You have mastered this topic.";
+
+  }
+  else if(percentage>=70){
+
+    icon="🎉";
+    message="Great job! Your preparation is strong.";
+
+  }
+  else if(percentage>=50){
+
+    icon="👍";
+    message="Good effort! Revise the weak topics.";
+
+  }
+  else{
+
+    icon="📖";
+    message="Keep studying and try the test again.";
+
+  }
+
+
+  let reviewHTML="";
+
+  currentQuizQuestions.forEach(
+    (question,index)=>{
+
+      const userAnswer=
+        quizAnswers[index];
+
+      const correct=
+        userAnswer===question.answer;
+
+      reviewHTML+=`
+
+        <div class="
+          review-item
+          ${correct
+            ? "review-correct"
+            : "review-wrong"}
+        ">
+
+          <strong>
+            ${correct ? "✅ Correct" : "❌ Incorrect"}
+          </strong>
+
+          <p>
+            <strong>
+              Q${index+1}.
+            </strong>
+            ${question.q}
+          </p>
+
+          <p>
+            Your answer:
+            ${
+              userAnswer===null
+              ? "Not answered"
+              : question.options[userAnswer]
+            }
+          </p>
+
+          <p>
+            Correct answer:
+            ${question.options[question.answer]}
+          </p>
+
+        </div>
+
+      `;
+
+    }
+  );
+
+
+  document.getElementById(
+    "quizContent"
+  ).innerHTML=`
+
+    <div class="quiz-result">
+
+      <div class="result-icon">
+        ${icon}
+      </div>
+
+      <h1>
+        ${timeUp
+          ? "⏰ Time's Up!"
+          : "🎯 Test Completed!"}
+      </h1>
+
+      <div class="result-score">
+        ${score} / ${total}
+      </div>
+
+      <div class="result-message">
+        ${message}
+      </div>
+
+      <div class="result-stats">
+
+        <div class="result-stat">
+          <strong>${score}</strong>
+          <span>Correct</span>
+        </div>
+
+        <div class="result-stat">
+          <strong>${total-score}</strong>
+          <span>Wrong</span>
+        </div>
+
+        <div class="result-stat">
+          <strong>${percentage}%</strong>
+          <span>Percentage</span>
+        </div>
+
+      </div>
+
+      <div class="review">
+
+        <h2 style="margin-bottom:15px">
+          📋 Answer Review
+        </h2>
+
+        ${reviewHTML}
+
+      </div>
+
+      <div style="margin-top:25px">
+
+        <button
+          class="quiz-nav-btn"
+          onclick="restartQuiz()">
+
+          🔄 Retake Test
+
+        </button>
+
+        <button
+          class="quiz-close"
+          style="margin-left:10px"
+          onclick="closeQuiz()">
+
+          Close
+
+        </button>
+
+      </div>
+
+    </div>
+
+  `;
+
+
+  document.getElementById(
+    "quizPrev"
+  ).style.display="none";
+
+  document.getElementById(
+    "quizNext"
+  ).style.display="none";
+
+  document.getElementById(
+    "quizProgressText"
+  ).textContent="Test Completed";
+
+  document.getElementById(
+    "quizPercent"
+  ).textContent=
+    percentage+"%";
+
+  document.getElementById(
+    "progressFill"
+  ).style.width="100%";
+
+}
+
+
+/* =========================================================
+   RESTART QUIZ
+========================================================= */
+
+function restartQuiz(){
+
+  startQuiz(currentQuizSubject);
+
+}
+
+
+/* =========================================================
+   CLOSE QUIZ
+========================================================= */
+
+function closeQuiz(){
+
+  clearInterval(quizTimer);
+
+  document.getElementById(
+    "quizModal"
+  ).style.display="none";
+
+  document.body.style.overflow="auto";
+
+  document.getElementById(
+    "quizPrev"
+  ).style.display="inline-block";
+
+  document.getElementById(
+    "quizNext"
+  ).style.display="inline-block";
+
+}
+
+
+/* =========================================================
+   KEYBOARD CONTROLS
+========================================================= */
+
+document.addEventListener(
+  "keydown",
+  function(event){
+
+    const reader=
+      document.getElementById("reader");
+
+    const quiz=
+      document.getElementById("quizModal");
+
+    if(
+      reader.style.display==="block"
+    ){
+
+      if(event.key==="ArrowRight")
+        changePage(1);
+
+      if(event.key==="ArrowLeft")
+        changePage(-1);
+
+      if(event.key==="Escape")
+        closeReader();
+
+    }
+
+    if(
+      quiz.style.display==="block"
+    ){
+
+      if(event.key==="Escape")
+        closeQuiz();
+
+    }
+
+  }
+);
+
+
+/* =========================================================
+   DARK MODE
+========================================================= */
+
+function toggleTheme(){
+
+  document.body.classList.toggle("dark");
+
+  const button=
+    document.querySelector(".theme-btn");
+
+  button.textContent=
+    document.body.classList.contains("dark")
+    ? "☀️"
+    : "🌙";
+
+}
+
+
+/* =========================================================
+   SEMESTER SLIDER
+========================================================= */
+
+const slider=
+  document.getElementById(
+    "semesterSlider"
+  );
+
+const dots=
+  document.querySelectorAll(".dot");
+
+let currentSemester=0;
+
+
+function goToSemester(index){
+
+  currentSemester=index;
+
+  slider.scrollTo({
+
+    left:
+      slider.clientWidth*index,
+
+    behavior:"smooth"
+
+  });
+
+  dots.forEach(
+    (dot,i)=>{
+
+      dot.classList.toggle(
+        "active",
+        i===index
+      );
+
+    }
+  );
+
+}
+
+
+function slideSemester(direction){
+
+  currentSemester+=direction;
+
+  if(currentSemester<0)
+    currentSemester=0;
+
+  if(currentSemester>2)
+    currentSemester=2;
+
+  goToSemester(currentSemester);
+
+}
+
+
+/* =========================================================
+   TOUCH / SWIPE SUPPORT
+========================================================= */
+
+let touchStartX=0;
+let touchEndX=0;
+
+
+slider.addEventListener(
+  "touchstart",
+  function(event){
+
+    touchStartX=
+      event.changedTouches[0].screenX;
+
+  },
+  {passive:true}
+);
+
+
+slider.addEventListener(
+  "touchend",
+  function(event){
+
+    touchEndX=
+      event.changedTouches[0].screenX;
+
+    const distance=
+      touchStartX-touchEndX;
+
+    if(Math.abs(distance)>60){
+
+      if(distance>0)
+        slideSemester(1);
+
+      else
+        slideSemester(-1);
+
+    }
+
+  },
+  {passive:true}
+);
+
+
+/* =========================================================
+   INITIALIZE
+========================================================= */
+
+createSubjects();
+
+</script>
+
+<script>
+/* CSEverse syllabus client. Security decisions remain on server.js; this only controls presentation. */
+let sessionUser=null, adminRoute='dashboard', editingSubject=null, builderSubject=null, dragState=null;
+const $=id=>document.getElementById(id);
+const api=async(path,options={})=>{const r=await fetch(path,{headers:{'Content-Type':'application/json',...(options.headers||{})},...options});let d={};try{d=await r.json()}catch{}if(!r.ok)throw new Error(d.error||'Request failed.');return d};
+const esc=v=>String(v||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const rich=v=>esc(v).replace(/```([\s\S]*?)```/g,'<pre><code>$1</code></pre>').replace(/^### (.*)$/gm,'<h3>$1</h3>').replace(/^## (.*)$/gm,'<h2>$1</h2>').replace(/\*\*(.*?)\*\*/g,'<strong>$1</strong>').replace(/\*(.*?)\*/g,'<em>$1</em>').replace(/\n/g,'<br>');
+const fmtDate=v=>v?new Intl.DateTimeFormat(undefined,{dateStyle:'medium',timeStyle:'short'}).format(new Date(v)):'—';
+function notify(message,error=false){const n=$('notice');n.textContent=message;n.className='notice show'+(error?' error':'');clearTimeout(notify.t);notify.t=setTimeout(()=>n.className='notice',3200)}
+function setBusy(button,busy,label){if(!button)return;button.disabled=busy;button.dataset.label??=button.textContent;button.textContent=busy?(label||'Saving…'):button.dataset.label}
+function openDialog(html){$('dialogContent').innerHTML=html;$('dialogLayer').style.display='block';$('dialogLayer').setAttribute('aria-hidden','false')}
+function closeDialog(){$('dialogLayer').style.display='none';$('dialogLayer').setAttribute('aria-hidden','true')}
+function input(label,name,value='',type='text',wide=false){return `<label class="${wide?'wide':''}">${label}<${type==='textarea'?'textarea':'input'} class="field" name="${name}" ${type==='textarea'?'':`type="${type}"`} value="${type==='textarea'?'':esc(value)}">${type==='textarea'?esc(value):''}</${type==='textarea'?'textarea':'input'}></label>`}
+function select(label,name,value,options,wide=false){return `<label class="${wide?'wide':''}">${label}<select class="field" name="${name}">${options.map(o=>`<option value="${esc(o[0])}" ${o[0]===value?'selected':''}>${esc(o[1])}</option>`).join('')}</select></label>`}
+function formData(form){return Object.fromEntries(new FormData(form).entries())}
+async function loadSession(){try{const d=await api('/api/auth/me');sessionUser=d.user;$('authNav').textContent=sessionUser?.role==='admin'?'Open Admin':'Admin Login';return d}catch(e){notify('Unable to reach the CSEverse server.',true);return {user:null}}}
+async function openAuth(){const d=await loadSession();if(sessionUser?.role==='admin'){openAdmin('dashboard');return}const first=d.firstAdminRequired;openDialog(`<h2>${first?'Create the first administrator':'Admin sign in'}</h2><p style="color:var(--muted);margin-bottom:18px">${first?'Create this account only during initial setup.':'Students cannot access syllabus administration.'}</p><form id="authForm"><div class="form-grid">${first?input('Full name','name','','text',true):''}${input('Email','email','','email',true)}${input('Password','password','','password',true)}</div><div class="dialog-actions"><button type="button" class="button secondary" onclick="closeDialog()">Cancel</button><button class="button">${first?'Create admin':'Sign in'}</button></div></form>`);$('authForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;setBusy(b,true,first?'Creating…':'Signing in…');try{const data=await api(first?'/api/auth/bootstrap':'/api/auth/login',{method:'POST',body:JSON.stringify(formData(e.target))});sessionUser=data.user;closeDialog();$('authNav').textContent='Open Admin';notify('Signed in successfully.');openAdmin('dashboard')}catch(err){notify(err.message,true)}finally{setBusy(b,false)}}}
+function adminComingSoon(){notify('This section is planned for a future release.')}
+async function logoutAdmin(){try{await api('/api/auth/logout',{method:'POST'});sessionUser=null;closeAdmin();$('authNav').textContent='Admin Login';notify('Signed out.')}catch(e){notify(e.message,true)}}
+async function openAdmin(route){await loadSession();if(!sessionUser||sessionUser.role!=='admin'){location.hash='#home';notify('You do not have permission to access the Admin Panel.',true);return}$('adminLayer').style.display='block';$('adminLayer').setAttribute('aria-hidden','false');document.body.style.overflow='hidden';adminRoute=route;renderAdmin()}
+function closeAdmin(){$('adminLayer').style.display='none';document.body.style.overflow='auto';location.hash='#home'}
+async function renderAdmin(){document.querySelectorAll('[data-admin-route]').forEach(b=>b.classList.toggle('active',b.dataset.adminRoute===adminRoute));try{if(adminRoute==='dashboard')return renderDashboard();if(adminRoute==='subjects')return renderSubjects();if(adminRoute==='syllabus')return renderBuilder(builderSubject?.id)}catch(e){$('adminContent').innerHTML=`<div class="panel"><h2>Unable to load this page</h2><p class="empty">${esc(e.message)}</p><button class="button" onclick="renderAdmin()">Retry</button></div>`}}
+async function renderDashboard(){const d=await api('/api/admin/dashboard');$('adminContent').innerHTML=`<div class="admin-top"><div><h1>Admin Dashboard</h1><p>Welcome back, ${esc(sessionUser.name)}. Manage the published student experience.</p></div><button class="button secondary" onclick="closeAdmin()">Exit Admin</button></div><div class="admin-grid">${[['Total Subjects',d.totalSubjects],['Published Subjects',d.published],['Draft Subjects',d.drafts],['Total Units',d.totalUnits],['Total Topics',d.totalTopics]].map(x=>`<div class="admin-stat"><small>${x[0]}</small><strong>${x[1]}</strong></div>`).join('')}</div><div class="panel" style="margin-top:22px"><h2>Recent syllabus updates</h2><p style="color:var(--muted);margin:6px 0 14px">Last updated: ${fmtDate(d.lastUpdated)}</p><table class="admin-table"><thead><tr><th>Subject</th><th>Semester</th><th>Updated</th><th>Status</th></tr></thead><tbody>${d.recent.map(s=>`<tr><td data-label="Subject">${esc(s.name)}<br><small>${esc(s.code)}</small></td><td data-label="Semester">${esc(s.semester.replace('sem','Semester '))}</td><td data-label="Updated">${fmtDate(s.updatedAt)}</td><td data-label="Status"><span class="status ${s.status}">${esc(s.status)}</span></td></tr>`).join('')||'<tr><td colspan="4" class="empty">No syllabus updates yet.</td></tr>'}</tbody></table></div>`}
+async function renderSubjects(){const d=await api('/api/admin/subjects');const rows=d.subjects; $('adminContent').innerHTML=`<div class="admin-top"><div><h1>Subjects</h1><p>Create, publish, and organise syllabus subjects.</p></div><button class="button" onclick="openSubjectForm()">+ Add Subject</button></div><div class="toolbar"><input id="subjectSearch" placeholder="Search subject, code, unit, or topic…"><select id="filterSem"><option value="">All semesters</option><option value="sem1">Semester 1</option><option value="sem2">Semester 2</option><option value="sem3">Semester 3</option></select><select id="filterType"><option value="">All types</option>${['Theory','Practical','Lab','Tutorial','Elective'].map(x=>`<option>${x}</option>`).join('')}</select><select id="filterStatus"><option value="">All statuses</option><option value="published">Published</option><option value="draft">Draft</option></select></div><div class="panel"><table class="admin-table"><thead><tr><th>Subject</th><th>Code</th><th>Semester</th><th>Type</th><th>Status</th><th>Updated</th><th>Actions</th></tr></thead><tbody id="subjectRows"></tbody></table></div>`;const draw=()=>{const q=$('subjectSearch').value.toLowerCase(),sem=$('filterSem').value,type=$('filterType').value,status=$('filterStatus').value;const filtered=rows.filter(s=>(!q||[s.name,s.code,...s.units.map(u=>u.title),...s.units.flatMap(u=>u.topics.map(t=>t.title))].join(' ').toLowerCase().includes(q))&&(!sem||s.semester===sem)&&(!type||s.type===type)&&(!status||s.status===status));$('subjectRows').innerHTML=filtered.map(s=>`<tr><td data-label="Subject">${esc(s.icon)} ${esc(s.name)}</td><td data-label="Code">${esc(s.code)}</td><td data-label="Semester">${esc(s.semester.replace('sem','Sem '))}</td><td data-label="Type">${esc(s.type)}</td><td data-label="Status"><span class="status ${s.status}">${esc(s.status)}</span></td><td data-label="Updated">${fmtDate(s.updatedAt)}</td><td data-label="Actions"><div class="row-actions"><button class="button secondary tiny" onclick="openSubjectForm('${s.id}')">Edit</button><button class="button tiny" onclick="openBuilder('${s.id}')">Manage Syllabus</button><button class="button danger tiny" onclick="confirmDelete('subject','${s.id}','${esc(s.name)}')">Delete</button></div></td></tr>`).join('')||'<tr><td colspan="7" class="empty">No subjects found. <button class="button tiny" onclick="openSubjectForm()">+ Add Subject</button></td></tr>'};['subjectSearch','filterSem','filterType','filterStatus'].forEach(x=>$(x).oninput=draw);draw()}
+async function openSubjectForm(subjectId){let s={name:'',code:'',semester:'sem1',credits:4,type:'Theory',shortDescription:'',description:'',icon:'📚',status:'draft'};if(subjectId)s=(await api('/api/admin/subjects/'+subjectId)).subject;openDialog(`<h2>${subjectId?'Edit subject':'Add subject'}</h2><form id="subjectForm"><div class="form-grid">${input('Subject name *','name',s.name)}${input('Subject code *','code',s.code)}${select('Semester','semester',s.semester,[['sem1','Semester 1'],['sem2','Semester 2'],['sem3','Semester 3']])}${input('Credits','credits',s.credits,'number')}${select('Subject type','type',s.type,['Theory','Practical','Lab','Tutorial','Elective'].map(x=>[x,x]))}${select('Status','status',s.status,[['draft','Draft'],['published','Published']])}${input('Subject icon','icon',s.icon)}${input('Short description','shortDescription',s.shortDescription,'textarea',true)}${input('Full description','description',s.description,'textarea',true)}</div><div class="dialog-actions"><button type="button" class="button secondary" onclick="closeDialog()">Cancel</button><button class="button">${subjectId?'Save changes':'Create subject'}</button></div></form>`);$('subjectForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;setBusy(b,true);try{await api(subjectId?'/api/admin/subjects/'+subjectId:'/api/admin/subjects',{method:subjectId?'PUT':'POST',body:JSON.stringify(formData(e.target))});closeDialog();notify('Subject saved.');renderSubjects()}catch(err){notify(err.message,true)}finally{setBusy(b,false)}}}
+function confirmDelete(kind,id,name){const warning=kind==='subject'?'This will also remove all associated units and topics.':kind==='unit'?'This will also remove all topics in this unit.':'This action cannot be undone.';openDialog(`<h2>Delete ${kind}?</h2><p>Are you sure you want to delete <strong>${name}</strong>?</p><p style="color:var(--red);margin-top:10px">${warning}</p><div class="dialog-actions"><button class="button secondary" onclick="closeDialog()">Cancel</button><button class="button danger" id="confirmDelete">Delete</button></div>`);$('confirmDelete').onclick=async e=>{setBusy(e.target,true,'Deleting…');try{await api('/api/admin/'+(kind==='subject'?'subjects':kind+'s')+'/'+id,{method:'DELETE'});closeDialog();notify(`${kind[0].toUpperCase()+kind.slice(1)} deleted.`);kind==='subject'?renderSubjects():renderBuilder(builderSubject.id)}catch(err){notify(err.message,true)}finally{setBusy(e.target,false)}}}
+async function openBuilder(id){builderSubject=(await api('/api/admin/subjects/'+id)).subject;adminRoute='syllabus';renderAdmin()}
+async function renderBuilder(id){if(id)builderSubject=(await api('/api/admin/subjects/'+id)).subject;if(!builderSubject){adminRoute='subjects';return renderSubjects()}const s=builderSubject;$('adminContent').innerHTML=`<div class="admin-top"><div><button class="button secondary tiny" onclick="adminRoute='subjects';renderAdmin()">← Subjects</button><h1 style="margin-top:13px">${esc(s.name)}</h1><p>${esc(s.code)} · ${esc(s.semester.replace('sem','Semester '))} · <span class="status ${s.status}">${s.status}</span></p></div><div class="row-actions"><button class="button secondary" onclick="previewSubject('${s.id}')">Preview</button><button class="button secondary" onclick="setSubjectStatus('${s.id}','draft')">Save Draft</button><button class="button" onclick="setSubjectStatus('${s.id}','published')">Publish</button></div></div><div id="unitList">${s.units.map(unitCard).join('')||'<div class="panel empty">No syllabus units added yet.<br><button class="button" style="margin-top:12px" onclick="openUnitForm()">+ Add Unit</button></div>'}</div><button class="button" onclick="openUnitForm()">+ Add Unit</button>`;bindDrags()}
+function unitCard(u){return `<section class="builder-unit" draggable="true" data-unit-id="${u.id}"><div class="unit-head"><div><small class="drag">☰ UNIT ${u.unitNumber}</small><h3>${esc(u.title)}</h3><p style="color:var(--muted)">${esc(u.description)}</p></div><div class="row-actions"><button class="button secondary tiny" onclick="openUnitForm('${u.id}')">Edit</button><button class="button danger tiny" onclick="confirmDelete('unit','${u.id}','${esc(u.title)}')">Delete</button><button class="button tiny" onclick="openTopicForm('${u.id}')">+ Add Topic</button></div></div><div data-topic-list="${u.id}">${u.topics.map(t=>`<div class="topic-row" draggable="true" data-topic-id="${t.id}" data-unit-id="${u.id}"><span><span class="drag">☰</span> ${esc(t.title)} <small style="color:var(--muted)">· ${esc(t.difficulty)}</small></span><div class="row-actions"><button class="button secondary tiny" onclick="openTopicForm('${u.id}','${t.id}')">Edit</button><button class="button danger tiny" onclick="confirmDelete('topic','${t.id}','${esc(t.title)}')">Delete</button></div></div>`).join('')||'<p class="empty">No topics added yet.</p>'}</div></section>`}
+async function setSubjectStatus(id,status){try{const d=await api('/api/admin/subjects/'+id);await api('/api/admin/subjects/'+id,{method:'PUT',body:JSON.stringify({...d.subject,status})});notify(status==='published'?'Subject published to students.':'Saved as a draft.');renderBuilder(id)}catch(e){notify(e.message,true)}}
+async function openUnitForm(unitId){let u={unitNumber:builderSubject.units.length+1,title:'',description:'',objectives:''};if(unitId)u=builderSubject.units.find(x=>x.id===unitId);openDialog(`<h2>${unitId?'Edit unit':'Add unit'}</h2><form id="unitForm"><div class="form-grid">${input('Unit number','unitNumber',u.unitNumber,'number')}${input('Unit title *','title',u.title)}${input('Unit description','description',u.description,'textarea',true)}${input('Learning objectives','objectives',u.objectives,'textarea',true)}</div><div class="dialog-actions"><button type="button" class="button secondary" onclick="closeDialog()">Cancel</button><button class="button">Save unit</button></div></form>`);$('unitForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;setBusy(b,true);try{await api(unitId?'/api/admin/units/'+unitId:'/api/admin/subjects/'+builderSubject.id+'/units',{method:unitId?'PUT':'POST',body:JSON.stringify(formData(e.target))});closeDialog();notify('Unit saved.');renderBuilder(builderSubject.id)}catch(err){notify(err.message,true)}finally{setBusy(b,false)}}}
+async function openTopicForm(unitId,topicId){let t={title:'',shortDescription:'',content:'',objectives:'',importantPoints:'',examples:'',applications:'',difficulty:'Beginner',estimatedTime:'',references:'',notes:'',videoUrl:'',resourceUrl:''};if(topicId)t=builderSubject.units.flatMap(u=>u.topics).find(x=>x.id===topicId);openDialog(`<h2>${topicId?'Edit topic':'Add topic'}</h2><p style="color:var(--muted);margin-bottom:14px">Use Markdown-style headings, bold, italic, lists, links, and fenced code blocks in detailed explanation.</p><form id="topicForm"><div class="form-grid">${input('Topic title *','title',t.title)}${select('Difficulty','difficulty',t.difficulty,['Beginner','Intermediate','Advanced'].map(x=>[x,x]))}${input('Short description','shortDescription',t.shortDescription,'textarea',true)}${input('Detailed explanation','content',t.content,'textarea',true)}${input('Learning objectives','objectives',t.objectives,'textarea',true)}${input('Important concepts / key points','importantPoints',t.importantPoints,'textarea',true)}${input('Examples (including code)','examples',t.examples,'textarea',true)}${input('Practical applications','applications',t.applications,'textarea',true)}${input('References','references',t.references,'textarea',true)}${input('Optional notes','notes',t.notes,'textarea',true)}${input('Estimated study time','estimatedTime',t.estimatedTime)}${input('Video URL','videoUrl',t.videoUrl,'url')}${input('PDF/resource URL','resourceUrl',t.resourceUrl,'url')}</div><div class="dialog-actions"><button type="button" class="button secondary" onclick="closeDialog()">Cancel</button><button class="button">Save topic</button></div></form>`);$('topicForm').onsubmit=async e=>{e.preventDefault();const b=e.submitter;setBusy(b,true);try{await api(topicId?'/api/admin/topics/'+topicId:'/api/admin/units/'+unitId+'/topics',{method:topicId?'PUT':'POST',body:JSON.stringify(formData(e.target))});closeDialog();notify('Topic saved.');renderBuilder(builderSubject.id)}catch(err){notify(err.message,true)}finally{setBusy(b,false)}}}
+function bindDrags(){document.querySelectorAll('[data-unit-id][draggable="true"]').forEach(el=>{el.ondragstart=()=>dragState={type:'unit',el};el.ondragover=e=>e.preventDefault();el.ondrop=async()=>{if(!dragState||dragState.type!=='unit'||dragState.el===el)return;el.parentNode.insertBefore(dragState.el,el);await persistUnitOrder()}});document.querySelectorAll('[data-topic-id]').forEach(el=>{el.ondragstart=e=>{e.stopPropagation();dragState={type:'topic',el,unitId:el.dataset.unitId}};el.ondragover=e=>e.preventDefault();el.ondrop=async e=>{e.stopPropagation();if(!dragState||dragState.type!=='topic'||dragState.unitId!==el.dataset.unitId)return;el.parentNode.insertBefore(dragState.el,el);await persistTopicOrder(el.dataset.unitId)}})}
+async function persistUnitOrder(){try{await api('/api/admin/units/reorder',{method:'POST',body:JSON.stringify({subjectId:builderSubject.id,ids:[...document.querySelectorAll('[data-unit-id][draggable="true"]')].map(x=>x.dataset.unitId)})});notify('Unit order saved.');renderBuilder(builderSubject.id)}catch(e){notify(e.message,true)}}
+async function persistTopicOrder(unitId){try{await api('/api/admin/topics/reorder',{method:'POST',body:JSON.stringify({unitId,ids:[...document.querySelectorAll(`[data-topic-list="${unitId}"] [data-topic-id]`)].map(x=>x.dataset.topicId)})});notify('Topic order saved.');renderBuilder(builderSubject.id)}catch(e){notify(e.message,true)}}
+async function previewSubject(id){const s=(await api('/api/admin/subjects/'+id)).subject;openSyllabus(s,true)}
+async function refreshStudentSubjects(){try{const d=await api('/api/subjects');['sem1','sem2','sem3'].forEach(k=>$(k).innerHTML='');d.subjects.forEach(s=>{const box=$(s.semester);if(!box)return;const c=document.createElement('div');c.className='subject';c.innerHTML=`<div class="subject-icon">${esc(s.icon)}</div><h3>${esc(s.name)}</h3><p>${esc(s.shortDescription||s.description)}</p><span class="click-text">Open Syllabus →</span>`;c.onclick=()=>openSyllabusById(s.id);box.appendChild(c)});document.querySelectorAll('.semester-title .badge').forEach((b,i)=>b.textContent=`${d.subjects.filter(s=>s.semester==='sem'+(i+1)).length} SUBJECTS`)}catch(e){notify('Live syllabus is unavailable. Start CSEverse with npm start.',true)}}
+async function openSyllabusById(id){try{openSyllabus((await api('/api/subjects/'+id)).subject)}catch(e){notify(e.message,true)}}
+function openSyllabus(s,preview=false){window.currentSubject=s;window.currentPage=0;window.readerPages=[{overview:true,subject:s},...s.units.flatMap(u=>u.topics.map(t=>({...t,unit:u})))];$('reader').style.display='block';document.body.style.overflow='hidden';$('readerTitle').textContent=`${s.icon||'📚'} ${s.name}${preview?' — Preview':''}`;$('readerMeta').textContent=preview?'Draft preview — students cannot see draft content':'Published syllabus';renderLivePage()}
+function renderLivePage(){const pages=window.readerPages||[];const p=pages[window.currentPage];if(!p){$('syllabusPage').innerHTML='<div class="empty">No syllabus units or topics have been added yet.</div>';$('pageNumber').textContent='Syllabus';$('prevBtn').disabled=true;$('nextBtn').disabled=true;return}if(p.overview){const s=p.subject;$('syllabusPage').innerHTML=`<span class="page-topic">SYLLABUS OVERVIEW</span><h2>${esc(s.name)}</h2><p style="color:var(--muted)">${esc(s.description||s.shortDescription)}</p>${s.units.map(u=>`<section class="builder-unit"><h3>Unit ${esc(u.unitNumber)} — ${esc(u.title)}</h3><p>${esc(u.description)}</p><small style="color:var(--muted)"><strong>Learning objectives:</strong> ${esc(u.objectives)}</small><ul>${u.topics.map(t=>`<li>${esc(t.title)}</li>`).join('')}</ul></section>`).join('')||'<div class="empty">No syllabus units added yet.</div>'}`;$('pageNumber').textContent='Syllabus overview';$('prevBtn').disabled=true;$('nextBtn').disabled=pages.length===1;return}$('syllabusPage').innerHTML=`<span class="page-topic">UNIT ${esc(p.unit.unitNumber)} — ${esc(p.unit.title)}</span><h2>${esc(p.title)}</h2><p style="color:var(--muted)"><strong>Unit overview:</strong> ${esc(p.unit.description)}</p><div class="topic-content">${rich(p.content||p.shortDescription)}</div>${p.objectives?`<h3>Learning objectives</h3><div class="topic-content">${rich(p.objectives)}</div>`:''}${p.importantPoints?`<h3>Important points</h3><div class="topic-content">${rich(p.importantPoints)}</div>`:''}${p.examples?`<h3>Examples</h3><div class="topic-content">${rich(p.examples)}</div>`:''}${p.applications?`<h3>Practical applications</h3><div class="topic-content">${rich(p.applications)}</div>`:''}${p.references?`<h3>References</h3><div class="topic-content">${rich(p.references)}</div>`:''}${p.resourceUrl?`<p><a href="${esc(p.resourceUrl)}" target="_blank" rel="noopener">Open resource</a></p>`:''}`;$('pageNumber').textContent=`Topic ${window.currentPage} / ${pages.length-1}`;$('prevBtn').disabled=false;$('nextBtn').disabled=window.currentPage===pages.length-1}
+window.changePage=direction=>{if(!window.readerPages)return;window.currentPage=Math.max(0,Math.min(window.readerPages.length-1,window.currentPage+direction));renderLivePage();$('reader').scrollTop=0};
+document.querySelectorAll('[data-admin-route]').forEach(b=>b.onclick=()=>{adminRoute=b.dataset.adminRoute;if(adminRoute==='syllabus'&&!builderSubject){adminRoute='subjects'}renderAdmin()});
+function enterAdminHash(){const parts=location.hash.slice(1).split('/');const section=parts[1]==='subjects'?'subjects':parts[1]==='syllabus'?'syllabus':'dashboard';openAdmin(section).then(()=>{if(parts[1]==='syllabus'&&parts[2])openBuilder(parts[2])})}
+window.addEventListener('hashchange',()=>{const h=location.hash.slice(1);if(h.startsWith('admin'))enterAdminHash();else if($('adminLayer').style.display==='block')closeAdmin()});
+document.addEventListener('DOMContentLoaded',async()=>{await loadSession();refreshStudentSubjects();if(location.hash.startsWith('#admin'))enterAdminHash()});
+</script>
+</body>
+</html>
